@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lesson 1.1 · Hello, Python! — Ms. Liu</title>
+<link rel="stylesheet" href="nav.css"/>
+<link rel="stylesheet" href="lesson.css"/>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="topbar-brand">Ms. Liu <span>· Math &amp; CS Tools</span></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div>
+<div class="sheet-overlay" id="sheet-overlay" style="display:none;"></div>
+<div class="sheet" id="nav-sheet" style="display:none;">
+  <div id="sheet-mount"></div>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div id="sidebar-mount"></div>
+  </aside>
+
+  <main class="content">
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span class="breadcrumb-sep">·</span>
+        <a href="index.html#cs">Computer Science</a><span class="breadcrumb-sep">·</span>
+        <span>Grade 11 Python</span><span class="breadcrumb-sep">·</span>
+        <span>Unit 1: Python Basics</span>
+      </div>
+      <h1 class="page-title">Lesson 1.1 · Hello, Python!</h1>
+      <div class="page-formula">Curriculum: A2.1 output · A4 code conventions and errors</div>
+    </div>
+
+    <div class="lesson-tabs" role="tablist">
+      <button class="lesson-tab active" data-pane="notes">Lesson Notes</button>
+      <button class="lesson-tab" data-pane="exercises">Exercises</button>
+    </div>
+
+    <section class="lesson-pane active" id="notes">
+<div class="goals"><div class="goals-title">Learning goals · I can…</div><ul><li>write a Python program that shows text on the screen</li><li>add comments to explain my code</li><li>read a simple error message and fix the mistake</li></ul></div>
+<h2>1. What is a program?</h2>
+<p>A <b>program</b> is a list of instructions for the computer. Python reads your program <b>from top to bottom, one line at a time</b>, and does exactly what each line says. It never guesses what you meant, so small details like spelling and brackets matter.</p>
+
+<h2>2. Showing text with <code>print()</code></h2>
+<p><code>print()</code> is a <b>function</b>: a ready-made command that does a job. Its job is to show something on the screen. Whatever you put inside the brackets is shown.</p>
+<div class="code-label">Code</div><pre class="code"><span class="k">print</span>(<span class="s">&quot;Hello, world!&quot;</span>)
+<span class="k">print</span>(<span class="s">&quot;I am learning Python.&quot;</span>)</pre><div class="code-label">Output</div><pre class="output">Hello, world!
+I am learning Python.</pre>
+<p>Text inside quotes is called a <b>string</b>. You can use double quotes <code>"like this"</code> or single quotes <code>'like this'</code>, but the two ends must match.</p>
+<p>Each <code>print()</code> starts a new line. An empty <code>print()</code> prints a blank line.</p>
+
+<h3>Text or maths?</h3>
+<p>Quotes tell Python “show this exactly as written”. Without quotes, Python works out the answer first.</p>
+<div class="code-label">Code</div><pre class="code"><span class="k">print</span>(<span class="s">&quot;5 + 3&quot;</span>)   <span class="c"># in quotes: shown as text</span>
+<span class="k">print</span>(5 + 3)     <span class="c"># no quotes: Python does the maths</span></pre><div class="code-label">Output</div><pre class="output">5 + 3
+8</pre>
+<h3>Printing several things at once</h3>
+<p>Separate items with commas. Python puts a space between them for you.</p>
+<div class="code-label">Code</div><pre class="code"><span class="k">print</span>(<span class="s">&quot;I am&quot;</span>, 16, <span class="s">&quot;years old&quot;</span>)</pre><div class="code-label">Output</div><pre class="output">I am 16 years old</pre>
+
+<h2>3. Comments</h2>
+<p>A <b>comment</b> starts with <code>#</code>. Python ignores everything after the <code>#</code> on that line. Comments are notes for people: you, your teacher, or a classmate reading your code.</p>
+<div class="code-label">Code</div><pre class="code"><span class="c"># Name: Alex Chen</span>
+<span class="c"># Date: Sept 8</span>
+<span class="c"># This program greets the user.</span>
+
+<span class="k">print</span>(<span class="s">&quot;Welcome!&quot;</span>)   <span class="c"># a comment can also go at the end of a line</span></pre><div class="code-label">Output</div><pre class="output">Welcome!</pre><div class="callout tip"><div class="callout-title">Class rule</div><p>Every program you hand in starts with a comment header: your name, the date, and one line saying what the program does.</p></div>
+
+<h2>4. When things go wrong: errors</h2>
+<p>If Python can't understand a line, it stops and shows an <b>error message</b>. Errors are normal. Every programmer gets them every day. Read the last line of the message: it names the kind of error.</p>
+<table class="lesson-table">
+<tr><th>Mistake</th><th>What Python says</th><th>Fix</th></tr>
+<tr><td><code>print("Hi)</code></td><td><b>SyntaxError</b>: the string never ends</td><td>Close the quote: <code>print("Hi")</code></td></tr>
+<tr><td><code>Print("Hi")</code></td><td><b>NameError</b>: name 'Print' is not defined</td><td>Python is case-sensitive: use <code>print</code></td></tr>
+<tr><td><code>print(Hi)</code></td><td><b>NameError</b>: name 'Hi' is not defined</td><td>Text needs quotes: <code>print("Hi")</code></td></tr>
+<tr><td><code>print("Hi"</code></td><td><b>SyntaxError</b>: '(' was never closed</td><td>Add the closing bracket</td></tr>
+</table>
+<div class="callout "><div class="callout-title">Watch out</div><p>Python is <b>case-sensitive</b>: <code>print</code>, <code>Print</code> and <code>PRINT</code> are three different names. Only <code>print</code> works.</p></div>
+<h2>Key terms</h2>
+<dl class="terms"><dt>program</dt><dd>a list of instructions the computer follows in order</dd><dt>statement</dt><dd>one instruction, usually one line of code</dd><dt>function</dt><dd>a named command that does a job, like <code>print()</code></dd><dt>string</dt><dd>text inside quotes</dd><dt>output</dt><dd>what the program shows on the screen</dd><dt>comment</dt><dd>a note after <code>#</code> that Python ignores</dd><dt>syntax error</dt><dd>a mistake in how the code is written, so Python can't read it</dd></dl><h2>Try it yourself</h2><p>Copy any example above into the online editor, press Run, then change it and run it again.</p><div class="try-box"><a class="try-btn" href="https://www.w3schools.com/python/python_compiler.asp" target="_blank" rel="noopener">Open the online Python editor ↗</a></div>
+      <p style="margin-top:1.5rem;"><button class="try-btn" style="cursor:pointer;font:inherit;font-size:13px;" onclick="showPane('exercises')">Done reading? Go to the exercises →</button></p>
+    </section>
+
+    <section class="lesson-pane" id="exercises">
+
+<h2>Part A · Predict the output</h2>
+<p>Read the code. Write down exactly what you think it prints. Then open the answer to check.</p>
+<div class="ex"><div class="ex-num">A1<span class="level easy">Warm-up</span></div><div class="code-label">Code</div><pre class="code"><span class="k">print</span>(<span class="s">&quot;Hi&quot;</span>)
+<span class="k">print</span>(<span class="s">&quot;there&quot;</span>)</pre><details><summary>Show answer</summary><div class="code-label">Output</div><pre class="output">Hi
+there</pre><p>Each <code>print()</code> starts a new line.</p></details></div><div class="ex"><div class="ex-num">A2<span class="level easy">Warm-up</span></div><div class="code-label">Code</div><pre class="code"><span class="k">print</span>(<span class="s">&quot;2 + 3&quot;</span>)
+<span class="k">print</span>(2 + 3)</pre><details><summary>Show answer</summary><div class="code-label">Output</div><pre class="output">2 + 3
+5</pre><p>With quotes it is text. Without quotes Python does the maths.</p></details></div><div class="ex"><div class="ex-num">A3<span class="level easy">Warm-up</span></div><div class="code-label">Code</div><pre class="code"><span class="c"># print(&quot;secret&quot;)</span>
+<span class="k">print</span>(<span class="s">&quot;Done&quot;</span>)</pre><details><summary>Show answer</summary><div class="code-label">Output</div><pre class="output">Done</pre><p>The first line is a comment, so Python skips it.</p></details></div><div class="ex"><div class="ex-num">A4<span class="level med">Practice</span></div><div class="code-label">Code</div><pre class="code"><span class="k">print</span>(<span class="s">&quot;Score:&quot;</span>, 10 * 3)
+<span class="k">print</span>()
+<span class="k">print</span>(<span class="s">&quot;Bye&quot;</span>)</pre><details><summary>Show answer</summary><div class="code-label">Output</div><pre class="output">Score: 30
+
+Bye</pre><p>The comma adds a space, <code>10 * 3</code> is worked out, and the empty <code>print()</code> makes a blank line.</p></details></div>
+
+<h2>Part B · Find and fix the bug</h2>
+<p>Each program has one mistake. Say what error Python gives, then write the fixed line.</p>
+<div class="ex"><div class="ex-num">B1<span class="level easy">Warm-up</span></div><div class="code-label">Code</div><pre class="code"><span class="k">print</span>(&quot;Hello world)</pre><details><summary>Show answer</summary><p><b>SyntaxError</b>: the closing quote is missing.</p><div class="code-label">Fixed</div><pre class="code"><span class="k">print</span>(<span class="s">&quot;Hello world&quot;</span>)</pre></details></div><div class="ex"><div class="ex-num">B2<span class="level easy">Warm-up</span></div><div class="code-label">Code</div><pre class="code">Print(<span class="s">&quot;Good morning&quot;</span>)</pre><details><summary>Show answer</summary><p><b>NameError</b>: <code>Print</code> has a capital P.</p><div class="code-label">Fixed</div><pre class="code"><span class="k">print</span>(<span class="s">&quot;Good morning&quot;</span>)</pre></details></div><div class="ex"><div class="ex-num">B3<span class="level med">Practice</span></div><div class="code-label">Code</div><pre class="code"><span class="k">print</span>(Welcome to ICS3U)</pre><details><summary>Show answer</summary><p><b>SyntaxError</b>: text must be inside quotes.</p><div class="code-label">Fixed</div><pre class="code"><span class="k">print</span>(<span class="s">&quot;Welcome to ICS3U&quot;</span>)</pre></details></div>
+
+<h2>Part C · Write a program</h2>
+<div class="ex"><div class="ex-num">C1<span class="level easy">Warm-up</span></div><p><b>About Me.</b> Write a program that starts with a comment header (name, date, what it does) and prints three lines: your name, your grade, and your favourite food.</p><div class="code-label">Example output</div><pre class="output">My name is Alex.
+I am in Grade 11.
+My favourite food is dumplings.</pre><details><summary>Show a sample solution</summary><div class="code-label">Sample solution</div><pre class="code"><span class="c"># Name: Alex Chen</span>
+<span class="c"># Date: Sept 8</span>
+<span class="c"># Prints three facts about me.</span>
+
+<span class="k">print</span>(<span class="s">&quot;My name is Alex.&quot;</span>)
+<span class="k">print</span>(<span class="s">&quot;I am in Grade 11.&quot;</span>)
+<span class="k">print</span>(<span class="s">&quot;My favourite food is dumplings.&quot;</span>)</pre></details></div><div class="ex"><div class="ex-num">C2<span class="level med">Practice</span></div><p><b>Text art.</b> Use at least five <code>print()</code> lines to draw a picture with keyboard characters, for example a house, a face or your initials.</p><div class="code-label">Example output</div><pre class="output">   /\
+  /  \
+ /____\
+ |    |
+ |_[]_|</pre><details><summary>Show a sample solution</summary><div class="code-label">Sample solution</div><pre class="code"><span class="c"># Draws a small house</span>
+<span class="k">print</span>(<span class="s">&quot;   /\\&quot;</span>)
+<span class="k">print</span>(<span class="s">&quot;  /  \\&quot;</span>)
+<span class="k">print</span>(<span class="s">&quot; /____\\&quot;</span>)
+<span class="k">print</span>(<span class="s">&quot; |    |&quot;</span>)
+<span class="k">print</span>(<span class="s">&quot; |_[]_|&quot;</span>)</pre><p>A backslash is special in Python strings, so you type <code>\\</code> to print one <code>\</code>.</p></details></div><div class="ex"><div class="ex-num">C3<span class="level hard">Challenge</span></div><p><b>Receipt.</b> Print a short receipt for three snacks with their prices. Let Python add up the total on the last line (no quotes around the maths).</p><div class="code-label">Example output</div><pre class="output">Chips 2.5
+Juice 1.75
+Cookie 1.25
+Total: 5.5</pre><details><summary>Show a sample solution</summary><div class="code-label">Sample solution</div><pre class="code"><span class="c"># Prints a receipt and lets Python add the total</span>
+<span class="k">print</span>(<span class="s">&quot;Chips&quot;</span>, 2.50)
+<span class="k">print</span>(<span class="s">&quot;Juice&quot;</span>, 1.75)
+<span class="k">print</span>(<span class="s">&quot;Cookie&quot;</span>, 1.25)
+<span class="k">print</span>(<span class="s">&quot;Total:&quot;</span>, 2.50 + 1.75 + 1.25)</pre></details></div>
+<h2>More practice</h2>
+<div class="try-box"><a class="try-btn" href="https://www.w3schools.com/python/python_compiler.asp" target="_blank" rel="noopener">Online Python editor ↗</a><a class="try-btn" href="https://www.w3schools.com/python/python_syntax.asp" target="_blank" rel="noopener">W3Schools: Syntax ↗</a><a class="try-btn" href="https://www.w3schools.com/python/python_comments.asp" target="_blank" rel="noopener">W3Schools: Comments ↗</a><a class="try-btn" href="https://cscircles.cemc.uwaterloo.ca/dev/" target="_blank" rel="noopener">CS Circles: Lesson 0 Hello! ↗</a><a class="try-btn" href="https://cscircles.cemc.uwaterloo.ca/3-comments-literals/" target="_blank" rel="noopener">CS Circles: Lesson 3 Comments ↗</a></div>
+    </section>
+
+    <div class="lesson-nav">
+      <a href="index.html#cs">← Grade 11 Python</a><span class="spacer"></span><a href="cs11_u1_l2.html">Lesson 1.2 · Variables &amp; Data Types →</a>
+    </div>
+  </main>
+</div>
+
+<script src="nav.js"></script>
+<script>
+  function showPane(id) {
+    document.querySelectorAll('.lesson-pane').forEach(function (p) { p.classList.toggle('active', p.id === id); });
+    document.querySelectorAll('.lesson-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.pane === id); });
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.lesson-tab').forEach(function (t) {
+    t.addEventListener('click', function () { showPane(t.dataset.pane); });
+  });
+  if (location.hash === '#exercises') showPane('exercises');
+</script>
+</body>
+</html>

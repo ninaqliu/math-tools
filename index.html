@@ -70,6 +70,20 @@
   .tool-card.soon .tc-arrow { font-size: 11px; }
 
   .soon-note { font-size: 13px; color: var(--muted); padding: 0.5rem 0 0.75rem; }
+
+  .main-tabs {
+    display: flex; gap: 4px; padding: 1.25rem 2.5rem 0; border-bottom: 1px solid var(--border);
+    overflow-x: auto; overflow-y: hidden;
+  }
+  .main-tab {
+    font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none;
+    padding: 0.6rem 1rem; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap;
+  }
+  .main-tab:hover { color: var(--text); }
+  .main-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+  @media (max-width: 768px) { .main-tabs { padding: 1rem 1rem 0; } }
 </style>
 </head>
 <body>
@@ -102,12 +116,16 @@
     <div class="page-hero">
       <p class="hero-byline">Ms. Liu</p>
       <h1>Math &amp; Computer Science Tools</h1>
-      <p>Interactive explorers for middle school, high school, and university mathematics, plus Grade 11 and Grade 12 Python.</p>
+      <p>Interactive math explorers, Grade 11 and Grade 12 Python lessons, and finance tools.</p>
     </div>
 
+    <div class="main-tabs" role="tablist">
+      <a href="#math" class="main-tab" data-tab="math">Math</a>
+      <a href="#cs" class="main-tab" data-tab="cs">Computer Science</a>
+      <a href="#finance" class="main-tab" data-tab="finance">Finance</a>
+    </div>
     <div class="categories">
-
-      <!-- 1 -->
+      <div class="tab-pane" data-pane="math">
       <div class="cat-block">
         <div class="cat-header" onclick="toggleCat(this)">
           <span class="cat-num">1</span>
@@ -165,13 +183,12 @@
         </div>
       </div>
 
-      <!-- 2 -->
       <div class="cat-block">
         <div class="cat-header" onclick="toggleCat(this)">
           <span class="cat-num">2</span>
           <span class="cat-title">High School Math</span>
           <span class="nav-group-pill pill-hs" style="font-size:10px;padding:2px 7px;">9–12</span>
-          <span class="cat-count">8 live</span>
+          <span class="cat-count">7 live</span>
           <span class="cat-chevron">›</span>
         </div>
         <div class="cat-body">
@@ -192,18 +209,9 @@
               <a href="trig_explorer.html" class="tool-card"><div class="tc-left"><span class="tc-name">Trig Ratios</span><span class="tc-formula">sin θ · cos θ · tan θ</span></div><span class="tc-arrow">›</span></a>
             </div>
           </div>
-          <div class="subcat">
-            <div class="subcat-label">Financial Literacy</div>
-            <div class="tool-grid">
-              <a href="interest_explorer.html" class="tool-card"><div class="tc-left"><span class="tc-name">Simple · Compound · Continuous</span><span class="tc-formula">A = P(1+rt) · A = P(1+r/n)ⁿᵗ · A = Peʳᵗ</span></div><span class="tc-arrow">›</span></a>
-              <a href="present_value_explorer.html" class="tool-card"><div class="tc-left"><span class="tc-name">Present &amp; Future Value</span><span class="tc-formula">PV = FV/(1+r)ᵗ · FV = PV(1+r)ᵗ</span></div><span class="tc-arrow">›</span></a>
-              <a href="annuity_explorer.html" class="tool-card"><div class="tc-left"><span class="tc-name">Annuity &amp; Growing Annuity</span><span class="tc-formula">PV = C/r · [1−(1+r)⁻ᵗ] · growing: C/(r−g)</span></div><span class="tc-arrow">›</span></a>
-            </div>
-          </div>
         </div>
       </div>
 
-      <!-- 3 -->
       <div class="cat-block">
         <div class="cat-header" onclick="toggleCat(this)">
           <span class="cat-num">3</span>
@@ -217,50 +225,35 @@
         </div>
       </div>
 
-      <!-- 4 -->
-      <div class="cat-block">
-        <div class="cat-header" onclick="toggleCat(this)">
-          <span class="cat-num">4</span>
-          <span class="cat-title">Economic &amp; Financial</span>
-          <span class="nav-group-pill pill-eco" style="font-size:10px;padding:2px 7px;">Eco</span>
-          <span class="cat-count">Coming soon</span>
-          <span class="cat-chevron">›</span>
-        </div>
-        <div class="cat-body">
-          <div class="subcat">
-            <div class="subcat-label">Utility &amp; Production</div>
-            <div class="tool-grid">
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Cobb-Douglas Utility</span><span class="tc-formula">U = xᵃ · yᵇ</span></div><span class="tc-arrow">Soon</span></a>
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Supply &amp; Demand</span><span class="tc-formula">P = f(Qˢ) · g(Qᵈ)</span></div><span class="tc-arrow">Soon</span></a>
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Cost / Revenue / Profit</span><span class="tc-formula">π = R − C</span></div><span class="tc-arrow">Soon</span></a>
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Logistic Growth</span><span class="tc-formula">P(t) = K / (1 + Ae⁻ʳᵗ)</span></div><span class="tc-arrow">Soon</span></a>
-            </div>
-          </div>
-        </div>
       </div>
-
-      <!-- 5 -->
+      <div class="tab-pane" data-pane="cs">
       <div class="cat-block">
-        <div class="cat-header" onclick="toggleCat(this)">
-          <span class="cat-num">5</span>
+        <div class="cat-header open" onclick="toggleCat(this)">
+          <span class="cat-num">1</span>
           <span class="cat-title">Grade 11 Python</span>
           <span class="nav-group-pill pill-cs11" style="font-size:10px;padding:2px 7px;">ICS3U</span>
-          <span class="cat-count">9 units · 3 sites</span>
+          <span class="cat-count">4 lessons live · 6 units</span>
           <span class="cat-chevron">›</span>
         </div>
-        <div class="cat-body">
+        <div class="cat-body open">
           <div class="subcat">
-            <div class="subcat-label">Units</div>
+            <div class="subcat-label">Unit 1: Python Basics — Strand A · data types, expressions, input and output</div>
             <div class="tool-grid">
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 1: Getting Started: Output &amp; Comments</span></div><span class="tc-arrow">Soon</span></a>
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 2: Variables &amp; Data Types</span></div><span class="tc-arrow">Soon</span></a>
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 3: Input &amp; Operators</span></div><span class="tc-arrow">Soon</span></a>
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 4: Strings</span></div><span class="tc-arrow">Soon</span></a>
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 5: Decisions: if / elif / else</span></div><span class="tc-arrow">Soon</span></a>
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 6: Loops: while &amp; for</span></div><span class="tc-arrow">Soon</span></a>
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 7: Lists</span></div><span class="tc-arrow">Soon</span></a>
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 8: Functions</span></div><span class="tc-arrow">Soon</span></a>
-              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 9: Culminating Project</span></div><span class="tc-arrow">Soon</span></a>
+              <a href="cs11_u1_l1.html" class="tool-card"><div class="tc-left"><span class="tc-name">Lesson 1.1 · Hello, Python!</span><span class="tc-formula">print() · comments · errors</span></div><span class="tc-arrow">›</span></a>
+              <a href="cs11_u1_l2.html" class="tool-card"><div class="tc-left"><span class="tc-name">Lesson 1.2 · Variables &amp; Data Types</span><span class="tc-formula">int · float · str · bool</span></div><span class="tc-arrow">›</span></a>
+              <a href="cs11_u1_l3.html" class="tool-card"><div class="tc-left"><span class="tc-name">Lesson 1.3 · Input &amp; Type Conversion</span><span class="tc-formula">input() · int() · float()</span></div><span class="tc-arrow">›</span></a>
+              <a href="cs11_u1_l4.html" class="tool-card"><div class="tc-left"><span class="tc-name">Lesson 1.4 · Math Operators</span><span class="tc-formula">+ − * / // % ** · BEDMAS</span></div><span class="tc-arrow">›</span></a>
+            </div>
+          </div>
+          <div class="subcat">
+            <div class="subcat-label">Coming Units</div>
+            <div class="tool-grid">
+              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 2: Decisions &amp; Loops</span><span class="tc-formula">Strand A · control structures and simple algorithms</span></div><span class="tc-arrow">Soon</span></a>
+              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 3: Lists &amp; Functions</span><span class="tc-formula">Strand A · one-dimensional arrays, subprograms, code maintenance</span></div><span class="tc-arrow">Soon</span></a>
+              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 4: Software Development</span><span class="tc-formula">Strand B · problem solving, designing algorithms, testing</span></div><span class="tc-arrow">Soon</span></a>
+              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 5: Computer Environments &amp; Systems</span><span class="tc-formula">Strand C · hardware, operating systems, files</span></div><span class="tc-arrow">Soon</span></a>
+              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 6: Topics in Computer Science</span><span class="tc-formula">Strand D · environment, emerging areas, careers</span></div><span class="tc-arrow">Soon</span></a>
+              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Culminating Project</span><span class="tc-formula">summative program + presentation</span></div><span class="tc-arrow">Soon</span></a>
             </div>
           </div>
           <div class="subcat">
@@ -273,19 +266,17 @@
           </div>
         </div>
       </div>
-
-      <!-- 6 -->
       <div class="cat-block">
         <div class="cat-header" onclick="toggleCat(this)">
-          <span class="cat-num">6</span>
+          <span class="cat-num">2</span>
           <span class="cat-title">Grade 12 Python</span>
           <span class="nav-group-pill pill-cs12" style="font-size:10px;padding:2px 7px;">ICS4U</span>
-          <span class="cat-count">9 add-on units · 5 sites</span>
+          <span class="cat-count">9 add-on units</span>
           <span class="cat-chevron">›</span>
         </div>
         <div class="cat-body">
           <div class="subcat">
-            <div class="subcat-label">Units (builds on Grade 11)</div>
+            <div class="subcat-label">Units (after Grade 11)</div>
             <div class="tool-grid">
               <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 1: Review of Grade 11</span></div><span class="tc-arrow">Soon</span></a>
               <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Unit 2: 2D Lists</span></div><span class="tc-arrow">Soon</span></a>
@@ -310,13 +301,63 @@
           </div>
         </div>
       </div>
+      </div>
+      <div class="tab-pane" data-pane="finance">
+      <div class="cat-block">
+        <div class="cat-header" onclick="toggleCat(this)">
+          <span class="cat-num">1</span>
+          <span class="cat-title">Financial Literacy</span>
+          <span class="nav-group-pill pill-fin" style="font-size:10px;padding:2px 7px;">9–12</span>
+          <span class="cat-count">3 live</span>
+          <span class="cat-chevron">›</span>
+        </div>
+        <div class="cat-body">
+          <div class="subcat">
+            <div class="subcat-label">Interest, Value &amp; Annuities</div>
+            <div class="tool-grid">
+              <a href="interest_explorer.html" class="tool-card"><div class="tc-left"><span class="tc-name">Simple · Compound · Continuous</span><span class="tc-formula">A = P(1+rt) · A = P(1+r/n)ⁿᵗ · A = Peʳᵗ</span></div><span class="tc-arrow">›</span></a>
+              <a href="present_value_explorer.html" class="tool-card"><div class="tc-left"><span class="tc-name">Present &amp; Future Value</span><span class="tc-formula">PV = FV/(1+r)ᵗ · FV = PV(1+r)ᵗ</span></div><span class="tc-arrow">›</span></a>
+              <a href="annuity_explorer.html" class="tool-card"><div class="tc-left"><span class="tc-name">Annuity &amp; Growing Annuity</span><span class="tc-formula">PV = C/r · [1−(1+r)⁻ᵗ] · growing: C/(r−g)</span></div><span class="tc-arrow">›</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cat-block">
+        <div class="cat-header" onclick="toggleCat(this)">
+          <span class="cat-num">2</span>
+          <span class="cat-title">Economics</span>
+          <span class="nav-group-pill pill-eco" style="font-size:10px;padding:2px 7px;">Eco</span>
+          <span class="cat-count">Coming soon</span>
+          <span class="cat-chevron">›</span>
+        </div>
+        <div class="cat-body">
+          <div class="subcat">
+            <div class="subcat-label">Utility &amp; Production</div>
+            <div class="tool-grid">
+              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Cobb-Douglas Utility</span><span class="tc-formula">U = xᵃ · yᵇ</span></div><span class="tc-arrow">Soon</span></a>
+              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Supply &amp; Demand</span><span class="tc-formula">P = f(Qˢ) · g(Qᵈ)</span></div><span class="tc-arrow">Soon</span></a>
+              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Cost / Revenue / Profit</span><span class="tc-formula">π = R − C</span></div><span class="tc-arrow">Soon</span></a>
+              <a href="#" class="tool-card soon"><div class="tc-left"><span class="tc-name">Logistic Growth</span><span class="tc-formula">P(t) = K / (1 + Ae⁻ʳᵗ)</span></div><span class="tc-arrow">Soon</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
 
+      </div>
     </div>
   </main>
 </div>
 
 <script src="nav.js"></script>
 <script>
+  function showTab() {
+    var h = (location.hash || '#math').slice(1);
+    if (!document.querySelector('[data-pane="' + h + '"]')) h = 'math';
+    document.querySelectorAll('.tab-pane').forEach(function (p) { p.classList.toggle('active', p.dataset.pane === h); });
+    document.querySelectorAll('.main-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.tab === h); });
+  }
+  window.addEventListener('hashchange', showTab);
+  showTab();
   function toggleCat(hdr) {
     const body = hdr.nextElementSibling;
     const open = body.classList.toggle('open');

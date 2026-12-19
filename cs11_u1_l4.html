@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lesson 1.4 · Math Operators — Ms. Liu</title>
+<link rel="stylesheet" href="nav.css"/>
+<link rel="stylesheet" href="lesson.css"/>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="topbar-brand">Ms. Liu <span>· Math &amp; CS Tools</span></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div>
+<div class="sheet-overlay" id="sheet-overlay" style="display:none;"></div>
+<div class="sheet" id="nav-sheet" style="display:none;">
+  <div id="sheet-mount"></div>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div id="sidebar-mount"></div>
+  </aside>
+
+  <main class="content">
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span class="breadcrumb-sep">·</span>
+        <a href="index.html#cs">Computer Science</a><span class="breadcrumb-sep">·</span>
+        <span>Grade 11 Python</span><span class="breadcrumb-sep">·</span>
+        <span>Unit 1: Python Basics</span>
+      </div>
+      <h1 class="page-title">Lesson 1.4 · Math Operators</h1>
+      <div class="page-formula">Curriculum: A1.4 arithmetic operators and order of operations</div>
+    </div>
+
+    <div class="lesson-tabs" role="tablist">
+      <button class="lesson-tab active" data-pane="notes">Lesson Notes</button>
+      <button class="lesson-tab" data-pane="exercises">Exercises</button>
+    </div>
+
+    <section class="lesson-pane active" id="notes">
+<div class="goals"><div class="goals-title">Learning goals · I can…</div><ul><li>use Python's seven arithmetic operators</li><li>use <code>//</code> and <code>%</code> to split things into groups and leftovers</li><li>predict answers using the order of operations</li></ul></div>
+<h2>1. Arithmetic operators</h2>
+<table class="lesson-table">
+<tr><th>Operator</th><th>Name</th><th>Example</th><th>Result</th></tr>
+<tr><td><code>+</code></td><td>add</td><td><code>7 + 2</code></td><td><code>9</code></td></tr>
+<tr><td><code>-</code></td><td>subtract</td><td><code>7 - 2</code></td><td><code>5</code></td></tr>
+<tr><td><code>*</code></td><td>multiply</td><td><code>7 * 2</code></td><td><code>14</code></td></tr>
+<tr><td><code>/</code></td><td>divide</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr>
+<tr><td><code>//</code></td><td>floor (whole-number) division</td><td><code>7 // 2</code></td><td><code>3</code></td></tr>
+<tr><td><code>%</code></td><td>modulo (remainder)</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
+<tr><td><code>**</code></td><td>exponent (power)</td><td><code>7 ** 2</code></td><td><code>49</code></td></tr>
+</table>
+<div class="callout "><div class="callout-title">Watch out</div><p><code>/</code> always gives a float, even when it divides evenly: <code>6 / 2</code> is <code>3.0</code>, not <code>3</code>.</p></div>
+
+<h2>2. <code>//</code> and <code>%</code>: groups and leftovers</h2>
+<p>Think of sharing 17 cookies among 5 friends. <code>17 // 5</code> is how many each friend gets (3). <code>17 % 5</code> is how many are left over (2).</p>
+<p>This is very useful for converting units:</p>
+<div class="code-label">Code</div><pre class="code">minutes = 135
+hours = minutes // 60   <span class="c"># full hours</span>
+left = minutes % 60     <span class="c"># minutes left over</span>
+<span class="k">print</span>(minutes, <span class="s">&quot;minutes is&quot;</span>, hours, <span class="s">&quot;h&quot;</span>, left, <span class="s">&quot;min&quot;</span>)</pre><div class="code-label">Output</div><pre class="output">135 minutes is 2 h 15 min</pre>
+<p>Another common use: a number is <b>even</b> when <code>number % 2</code> is <code>0</code>.</p>
+
+<h2>3. Order of operations</h2>
+<p>Python follows the same order as maths class (BEDMAS):</p>
+<ol>
+<li><b>B</b>rackets <code>( )</code></li>
+<li><b>E</b>xponents <code>**</code></li>
+<li><b>D</b>ivision and <b>M</b>ultiplication: <code>*  /  //  %</code>, left to right</li>
+<li><b>A</b>ddition and <b>S</b>ubtraction: <code>+  -</code>, left to right</li>
+</ol>
+<div class="code-label">Code</div><pre class="code"><span class="k">print</span>(2 + 3 * 4)
+<span class="k">print</span>((2 + 3) * 4)
+<span class="k">print</span>(10 - 4 / 2)</pre><div class="code-label">Output</div><pre class="output">14
+20
+8.0</pre><div class="callout tip"><div class="callout-title">Tip</div><p>When in doubt, add brackets. They make your code easier to read even when they aren't needed.</p></div>
+
+<h2>4. Handy shortcuts</h2>
+<div class="code-label">Code</div><pre class="code">score = 10
+score += 5      <span class="c"># same as score = score + 5</span>
+score -= 2      <span class="c"># same as score = score - 2</span>
+score *= 3      <span class="c"># same as score = score * 3</span>
+<span class="k">print</span>(score)
+
+average = 85.66667
+<span class="k">print</span>(<span class="k">round</span>(average, 1))   <span class="c"># round to 1 decimal place</span></pre><div class="code-label">Output</div><pre class="output">39
+85.7</pre>
+<h2>Key terms</h2>
+<dl class="terms"><dt>operator</dt><dd>a symbol that does a calculation, like <code>+</code> or <code>%</code></dd><dt>floor division</dt><dd><code>//</code>, division that drops the decimal part</dd><dt>modulo</dt><dd><code>%</code>, the remainder after division</dd><dt>exponent</dt><dd><code>**</code>, raises a number to a power</dd><dt>order of operations</dt><dd>the rules for which part of an expression is worked out first</dd><dt>expression</dt><dd>a piece of code that produces a value, like <code>2 + 3 * 4</code></dd></dl><h2>Try it yourself</h2><div class="try-box"><a class="try-btn" href="https://www.w3schools.com/python/python_compiler.asp" target="_blank" rel="noopener">Open the online Python editor ↗</a></div>
+      <p style="margin-top:1.5rem;"><button class="try-btn" style="cursor:pointer;font:inherit;font-size:13px;" onclick="showPane('exercises')">Done reading? Go to the exercises →</button></p>
+    </section>
+
+    <section class="lesson-pane" id="exercises">
+
+<h2>Part A · Predict the value</h2>
+<p>Work out each value on paper first, then check.</p>
+<div class="ex"><div class="ex-num">A1<span class="level easy">Warm-up</span></div><p><code>7 / 2</code> &nbsp; <code>7 // 2</code> &nbsp; <code>7 % 2</code> &nbsp; <code>2 ** 3</code></p><details><summary>Show answer</summary><p><code>3.5</code> &nbsp; <code>3</code> &nbsp; <code>1</code> &nbsp; <code>8</code></p></details></div><div class="ex"><div class="ex-num">A2<span class="level med">Practice</span></div><p><code>2 + 3 * 4</code> &nbsp; <code>(2 + 3) * 4</code> &nbsp; <code>10 - 4 / 2</code> &nbsp; <code>20 % 6</code> &nbsp; <code>3 ** 2 + 1</code></p><details><summary>Show answer</summary><p><code>14</code> &nbsp; <code>20</code> &nbsp; <code>8.0</code> &nbsp; <code>2</code> &nbsp; <code>10</code></p></details></div><div class="ex"><div class="ex-num">A3<span class="level med">Practice</span></div><div class="code-label">Code</div><pre class="code">x = 10
+x += 4
+x //= 3
+<span class="k">print</span>(x)</pre><details><summary>Show answer</summary><div class="code-label">Output</div><pre class="output">4</pre><p>10 + 4 = 14, then 14 // 3 = 4.</p></details></div>
+
+<h2>Part B · Write a program</h2>
+<div class="ex"><div class="ex-num">B1<span class="level easy">Warm-up</span></div><p><b>Average mark.</b> Ask for three test marks (whole numbers). Print the average rounded to one decimal place.</p><div class="code-label">Sample run</div><pre class="output">Mark 1: <b>78</b>
+Mark 2: <b>85</b>
+Mark 3: <b>90</b>
+Average: 84.3</pre><details><summary>Show a sample solution</summary><div class="code-label">Sample solution</div><pre class="code">m1 = <span class="k">int</span>(<span class="k">input</span>(<span class="s">&quot;Mark 1: &quot;</span>))
+m2 = <span class="k">int</span>(<span class="k">input</span>(<span class="s">&quot;Mark 2: &quot;</span>))
+m3 = <span class="k">int</span>(<span class="k">input</span>(<span class="s">&quot;Mark 3: &quot;</span>))
+average = (m1 + m2 + m3) / 3   <span class="c"># brackets matter here!</span>
+<span class="k">print</span>(<span class="s">&quot;Average:&quot;</span>, <span class="k">round</span>(average, 1))</pre></details></div><div class="ex"><div class="ex-num">B2<span class="level med">Practice</span></div><p><b>Pizza party.</b> Ask how many slices there are and how many people. Print how many whole slices each person gets and how many are left over.</p><div class="code-label">Sample run</div><pre class="output">Slices: <b>24</b>
+People: <b>5</b>
+Each person gets 4 slices.
+Left over: 4</pre><details><summary>Show a sample solution</summary><div class="code-label">Sample solution</div><pre class="code">slices = <span class="k">int</span>(<span class="k">input</span>(<span class="s">&quot;Slices: &quot;</span>))
+people = <span class="k">int</span>(<span class="k">input</span>(<span class="s">&quot;People: &quot;</span>))
+<span class="k">print</span>(f<span class="s">&quot;Each person gets {slices // people} slices.&quot;</span>)
+<span class="k">print</span>(f<span class="s">&quot;Left over: {slices % people}&quot;</span>)</pre></details></div><div class="ex"><div class="ex-num">B3<span class="level med">Practice</span></div><p><b>Time converter.</b> Ask for a number of seconds. Print it as minutes and seconds.</p><div class="code-label">Sample run</div><pre class="output">Seconds: <b>200</b>
+200 seconds = 3 min 20 s</pre><details><summary>Show a sample solution</summary><div class="code-label">Sample solution</div><pre class="code">seconds = <span class="k">int</span>(<span class="k">input</span>(<span class="s">&quot;Seconds: &quot;</span>))
+<span class="k">print</span>(f<span class="s">&quot;{seconds} seconds = {seconds // 60} min {seconds % 60} s&quot;</span>)</pre></details></div><div class="ex"><div class="ex-num">B4<span class="level hard">Challenge</span></div><p><b>Making change.</b> Ask for an amount in cents (a multiple of 5, since Canada has no pennies). Print the fewest toonies (200¢), loonies (100¢), quarters (25¢), dimes (10¢) and nickels (5¢).</p><div class="code-label">Sample run</div><pre class="output">Cents: <b>385</b>
+Toonies: 1
+Loonies: 1
+Quarters: 3
+Dimes: 1
+Nickels: 0</pre><details><summary>Show a sample solution</summary><div class="code-label">Sample solution</div><pre class="code">cents = <span class="k">int</span>(<span class="k">input</span>(<span class="s">&quot;Cents: &quot;</span>))
+<span class="k">print</span>(<span class="s">&quot;Toonies:&quot;</span>, cents // 200)
+cents = cents % 200
+<span class="k">print</span>(<span class="s">&quot;Loonies:&quot;</span>, cents // 100)
+cents = cents % 100
+<span class="k">print</span>(<span class="s">&quot;Quarters:&quot;</span>, cents // 25)
+cents = cents % 25
+<span class="k">print</span>(<span class="s">&quot;Dimes:&quot;</span>, cents // 10)
+cents = cents % 10
+<span class="k">print</span>(<span class="s">&quot;Nickels:&quot;</span>, cents // 5)</pre></details></div>
+<h2>More practice</h2>
+<div class="try-box"><a class="try-btn" href="https://www.w3schools.com/python/python_compiler.asp" target="_blank" rel="noopener">Online Python editor ↗</a><a class="try-btn" href="https://www.w3schools.com/python/python_operators.asp" target="_blank" rel="noopener">W3Schools: Operators ↗</a><a class="try-btn" href="https://www.w3schools.com/python/python_numbers.asp" target="_blank" rel="noopener">W3Schools: Numbers ↗</a><a class="try-btn" href="https://cscircles.cemc.uwaterloo.ca/1-variables/" target="_blank" rel="noopener">CS Circles: Lesson 1 Variables (arithmetic) ↗</a></div>
+    </section>
+
+    <div class="lesson-nav">
+      <a href="cs11_u1_l3.html">← Lesson 1.3 · Input &amp; Type Conversion</a><span class="spacer"></span><a href="index.html#cs">Back to Grade 11 Python →</a>
+    </div>
+  </main>
+</div>
+
+<script src="nav.js"></script>
+<script>
+  function showPane(id) {
+    document.querySelectorAll('.lesson-pane').forEach(function (p) { p.classList.toggle('active', p.id === id); });
+    document.querySelectorAll('.lesson-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.pane === id); });
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.lesson-tab').forEach(function (t) {
+    t.addEventListener('click', function () { showPane(t.dataset.pane); });
+  });
+  if (location.hash === '#exercises') showPane('exercises');
+</script>
+</body>
+</html>

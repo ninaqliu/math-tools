@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lesson 1.2 · Variables & Data Types — Ms. Liu</title>
+<link rel="stylesheet" href="nav.css"/>
+<link rel="stylesheet" href="lesson.css"/>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="topbar-brand">Ms. Liu <span>· Math &amp; CS Tools</span></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div>
+<div class="sheet-overlay" id="sheet-overlay" style="display:none;"></div>
+<div class="sheet" id="nav-sheet" style="display:none;">
+  <div id="sheet-mount"></div>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div id="sidebar-mount"></div>
+  </aside>
+
+  <main class="content">
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span class="breadcrumb-sep">·</span>
+        <a href="index.html#cs">Computer Science</a><span class="breadcrumb-sep">·</span>
+        <span>Grade 11 Python</span><span class="breadcrumb-sep">·</span>
+        <span>Unit 1: Python Basics</span>
+      </div>
+      <h1 class="page-title">Lesson 1.2 · Variables &amp; Data Types</h1>
+      <div class="page-formula">Curriculum: A1.1 data types · A1.3 assignment</div>
+    </div>
+
+    <div class="lesson-tabs" role="tablist">
+      <button class="lesson-tab active" data-pane="notes">Lesson Notes</button>
+      <button class="lesson-tab" data-pane="exercises">Exercises</button>
+    </div>
+
+    <section class="lesson-pane active" id="notes">
+<div class="goals"><div class="goals-title">Learning goals · I can…</div><ul><li>create a variable and store a value in it</li><li>follow Python's rules for naming variables</li><li>name the four basic data types and tell them apart</li></ul></div>
+<h2>1. What is a variable?</h2>
+<p>A <b>variable</b> is a named box that stores a value so you can use it later. You create one with an <b>assignment statement</b>: the name, an equals sign, then the value.</p>
+<div class="code-label">Code</div><pre class="code">name = <span class="s">&quot;Maya&quot;</span>
+age = 16
+<span class="k">print</span>(name, <span class="s">&quot;is&quot;</span>, age)</pre><div class="code-label">Output</div><pre class="output">Maya is 16</pre><div class="callout tip"><div class="callout-title">Read = as “gets”</div><p>In Python <code>=</code> does not mean “is equal to”. It means “store the value on the right in the box on the left”. Read <code>age = 16</code> as “age gets 16”.</p></div>
+<h3>Changing a variable</h3>
+<p>A variable holds one value at a time. Assigning again replaces the old value.</p>
+<div class="code-label">Code</div><pre class="code">score = 10
+<span class="k">print</span>(score)
+score = 25        <span class="c"># the 10 is replaced</span>
+<span class="k">print</span>(score)
+score = score + 5 <span class="c"># take the old value, add 5, store it back</span>
+<span class="k">print</span>(score)</pre><div class="code-label">Output</div><pre class="output">10
+25
+30</pre>
+
+<h2>2. Naming rules</h2>
+<table class="lesson-table">
+<tr><th>Rule</th><th>OK</th><th>Not OK</th></tr>
+<tr><td>Use letters, digits and underscores only</td><td><code>total_marks</code></td><td><code>total-marks</code>, <code>first name</code></td></tr>
+<tr><td>Cannot start with a digit</td><td><code>player1</code></td><td><code>1player</code></td></tr>
+<tr><td>Cannot be a Python keyword</td><td><code>my_class</code></td><td><code>class</code>, <code>if</code>, <code>for</code></td></tr>
+<tr><td>Case matters</td><td colspan="2"><code>Age</code> and <code>age</code> are two different variables</td></tr>
+</table>
+<p>Good style: use short, meaningful names in lowercase with underscores (called <b>snake_case</b>), like <code>price_with_tax</code>. Avoid names like <code>x1</code> or <code>stuff</code>.</p>
+
+<h2>3. Data types</h2>
+<p>Every value has a <b>type</b>. The type decides what you can do with it.</p>
+<table class="lesson-table">
+<tr><th>Type</th><th>Meaning</th><th>Examples</th></tr>
+<tr><td><code>int</code></td><td>integer: a whole number</td><td><code>16</code>, <code>-3</code>, <code>0</code></td></tr>
+<tr><td><code>float</code></td><td>a number with a decimal point</td><td><code>3.14</code>, <code>2.0</code>, <code>-0.5</code></td></tr>
+<tr><td><code>str</code></td><td>string: text in quotes</td><td><code>"hello"</code>, <code>"16"</code>, <code>""</code></td></tr>
+<tr><td><code>bool</code></td><td>Boolean: true or false</td><td><code>True</code>, <code>False</code></td></tr>
+</table>
+<p>Use <code>type()</code> to ask Python what type a value is.</p>
+<div class="code-label">Code</div><pre class="code"><span class="k">print</span>(<span class="k">type</span>(16))
+<span class="k">print</span>(<span class="k">type</span>(16.0))
+<span class="k">print</span>(<span class="k">type</span>(<span class="s">&quot;16&quot;</span>))
+<span class="k">print</span>(<span class="k">type</span>(<span class="k">True</span>))</pre><div class="code-label">Output</div><pre class="output">&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;float&#x27;&gt;
+&lt;class &#x27;str&#x27;&gt;
+&lt;class &#x27;bool&#x27;&gt;</pre>
+<h3>Why types matter</h3>
+<p><code>16</code> and <code>"16"</code> look alike but behave differently. With numbers, <code>+</code> adds. With strings, <code>+</code> joins them end to end.</p>
+<div class="code-label">Code</div><pre class="code"><span class="k">print</span>(16 + 1)
+<span class="k">print</span>(<span class="s">&quot;16&quot;</span> + <span class="s">&quot;1&quot;</span>)</pre><div class="code-label">Output</div><pre class="output">17
+161</pre><div class="callout "><div class="callout-title">Watch out</div><p><code>True</code> and <code>False</code> need a capital letter and no quotes. <code>"True"</code> in quotes is a string, not a Boolean.</p></div>
+<h2>Key terms</h2>
+<dl class="terms"><dt>variable</dt><dd>a named place that stores a value</dd><dt>assignment</dt><dd>storing a value in a variable with <code>=</code></dd><dt>data type</dt><dd>the kind of value: int, float, str or bool</dd><dt>integer (int)</dt><dd>a whole number</dd><dt>float</dt><dd>a number with a decimal point</dd><dt>string (str)</dt><dd>text inside quotes</dd><dt>Boolean (bool)</dt><dd><code>True</code> or <code>False</code></dd></dl><h2>Try it yourself</h2><div class="try-box"><a class="try-btn" href="https://www.w3schools.com/python/python_compiler.asp" target="_blank" rel="noopener">Open the online Python editor ↗</a></div>
+      <p style="margin-top:1.5rem;"><button class="try-btn" style="cursor:pointer;font:inherit;font-size:13px;" onclick="showPane('exercises')">Done reading? Go to the exercises →</button></p>
+    </section>
+
+    <section class="lesson-pane" id="exercises">
+
+<h2>Part A · Predict the output</h2>
+<div class="ex"><div class="ex-num">A1<span class="level easy">Warm-up</span></div><div class="code-label">Code</div><pre class="code">x = 5
+x = x + 2
+<span class="k">print</span>(x)</pre><details><summary>Show answer</summary><div class="code-label">Output</div><pre class="output">7</pre></details></div><div class="ex"><div class="ex-num">A2<span class="level easy">Warm-up</span></div><div class="code-label">Code</div><pre class="code">a = <span class="s">&quot;3&quot;</span>
+b = <span class="s">&quot;4&quot;</span>
+<span class="k">print</span>(a + b)</pre><details><summary>Show answer</summary><div class="code-label">Output</div><pre class="output">34</pre><p>Both are strings, so <code>+</code> joins them.</p></details></div><div class="ex"><div class="ex-num">A3<span class="level med">Practice</span></div><div class="code-label">Code</div><pre class="code"><span class="k">print</span>(<span class="k">type</span>(2.0))
+<span class="k">print</span>(<span class="k">type</span>(<span class="s">&quot;2&quot;</span>))</pre><details><summary>Show answer</summary><div class="code-label">Output</div><pre class="output">&lt;class &#x27;float&#x27;&gt;
+&lt;class &#x27;str&#x27;&gt;</pre></details></div><div class="ex"><div class="ex-num">A4<span class="level med">Practice</span></div><div class="code-label">Code</div><pre class="code">lives = 3
+lives = lives - 1
+lives = lives - 1
+<span class="k">print</span>(<span class="s">&quot;Lives left:&quot;</span>, lives)</pre><details><summary>Show answer</summary><div class="code-label">Output</div><pre class="output">Lives left: 1</pre></details></div>
+
+<h2>Part B · Sort it out</h2>
+<div class="ex"><div class="ex-num">B1<span class="level easy">Warm-up</span></div><p>Which of these are <b>valid</b> variable names? <code>my_age</code>, <code>2fast</code>, <code>first name</code>, <code>totalScore</code>, <code>_count</code>, <code>class</code></p><details><summary>Show answer</summary><p>Valid: <code>my_age</code>, <code>totalScore</code>, <code>_count</code>.<br>Not valid: <code>2fast</code> (starts with a digit), <code>first name</code> (has a space), <code>class</code> (a keyword).</p></details></div><div class="ex"><div class="ex-num">B2<span class="level easy">Warm-up</span></div><p>Give the data type of each value: <code>42</code>, <code>"42"</code>, <code>4.2</code>, <code>True</code>, <code>"True"</code></p><details><summary>Show answer</summary><p><code>int</code>, <code>str</code>, <code>float</code>, <code>bool</code>, <code>str</code></p></details></div><div class="ex"><div class="ex-num">B3<span class="level med">Practice</span></div><p>Find the bug, then fix it.</p><div class="code-label">Code</div><pre class="code">Score = 50
+<span class="k">print</span>(score)</pre><details><summary>Show answer</summary><p><b>NameError</b>: the variable was created as <code>Score</code> but used as <code>score</code>. Use the same spelling and case both times.</p><div class="code-label">Fixed</div><pre class="code">score = 50
+<span class="k">print</span>(score)</pre></details></div>
+
+<h2>Part C · Write a program</h2>
+<div class="ex"><div class="ex-num">C1<span class="level easy">Warm-up</span></div><p><b>Profile card.</b> Store your name, age and height in metres in three variables. Print one sentence that uses all three.</p><div class="code-label">Example output</div><pre class="output">Jordan is 16 years old and 1.72 m tall.</pre><details><summary>Show a sample solution</summary><div class="code-label">Sample solution</div><pre class="code"><span class="c"># Prints a profile sentence from three variables</span>
+name = <span class="s">&quot;Jordan&quot;</span>
+age = 16
+height = 1.72
+<span class="k">print</span>(name, <span class="s">&quot;is&quot;</span>, age, <span class="s">&quot;years old and&quot;</span>, height, <span class="s">&quot;m tall.&quot;</span>)</pre></details></div><div class="ex"><div class="ex-num">C2<span class="level med">Practice</span></div><p><b>Birthday.</b> Continue C1: add one to the age variable (use <code>age = age + 1</code>) and print the sentence again.</p><details><summary>Show a sample solution</summary><div class="code-label">Add to the end of C1</div><pre class="code">age = age + 1
+<span class="k">print</span>(<span class="s">&quot;After my birthday,&quot;</span>, name, <span class="s">&quot;is&quot;</span>, age, <span class="s">&quot;years old.&quot;</span>)</pre></details></div><div class="ex"><div class="ex-num">C3<span class="level hard">Challenge</span></div><p><b>Swap.</b> Start with <code>a = 5</code> and <code>b = 9</code>. Swap the values so <code>a</code> holds 9 and <code>b</code> holds 5, without typing the numbers again. Hint: use a third variable.</p><details><summary>Show a sample solution</summary><div class="code-label">Sample solution</div><pre class="code">a = 5
+b = 9
+temp = a   <span class="c"># keep a safe copy of a</span>
+a = b
+b = temp
+<span class="k">print</span>(<span class="s">&quot;a =&quot;</span>, a, <span class="s">&quot; b =&quot;</span>, b)</pre><div class="code-label">Output</div><pre class="output">a = 9  b = 5</pre></details></div>
+<h2>More practice</h2>
+<div class="try-box"><a class="try-btn" href="https://www.w3schools.com/python/python_compiler.asp" target="_blank" rel="noopener">Online Python editor ↗</a><a class="try-btn" href="https://www.w3schools.com/python/python_variables.asp" target="_blank" rel="noopener">W3Schools: Variables ↗</a><a class="try-btn" href="https://www.w3schools.com/python/python_datatypes.asp" target="_blank" rel="noopener">W3Schools: Data Types ↗</a><a class="try-btn" href="https://cscircles.cemc.uwaterloo.ca/1-variables/" target="_blank" rel="noopener">CS Circles: Lesson 1 Variables ↗</a><a class="try-btn" href="https://cscircles.cemc.uwaterloo.ca/4-types/" target="_blank" rel="noopener">CS Circles: Lesson 4 Types ↗</a></div>
+    </section>
+
+    <div class="lesson-nav">
+      <a href="cs11_u1_l1.html">← Lesson 1.1 · Hello, Python!</a><span class="spacer"></span><a href="cs11_u1_l3.html">Lesson 1.3 · Input &amp; Type Conversion →</a>
+    </div>
+  </main>
+</div>
+
+<script src="nav.js"></script>
+<script>
+  function showPane(id) {
+    document.querySelectorAll('.lesson-pane').forEach(function (p) { p.classList.toggle('active', p.id === id); });
+    document.querySelectorAll('.lesson-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.pane === id); });
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.lesson-tab').forEach(function (t) {
+    t.addEventListener('click', function () { showPane(t.dataset.pane); });
+  });
+  if (location.hash === '#exercises') showPane('exercises');
+</script>
+</body>
+</html>

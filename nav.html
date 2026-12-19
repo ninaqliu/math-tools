@@ -1,289 +1,262 @@
-<!-- nav.html — edit this ONE file to update navigation across all pages -->
+<!-- nav.html — edit this ONE file to update navigation across all pages.
+     Two levels: section (Math / Computer Science / Finance) → group (grade level) → links. -->
 
-<!-- ═══════════════════════════════════════════
-     DESKTOP SIDEBAR
-     nav.js injects this into #sidebar-mount
-     ═══════════════════════════════════════════ -->
 <div id="nav-sidebar-template" style="display:none;">
   <a href="index.html" class="sidebar-brand">
     <span class="brand-title">Ms. Liu</span>
     <span class="brand-sub">Math &amp; Computer Science Tools</span>
   </a>
   <nav class="sidebar-nav">
-
-    <div class="nav-group">
-      <div class="nav-group-header">
-        <span class="nav-group-label">Middle School</span>
-        <span class="nav-group-pill pill-ms">6–8</span>
-        <span class="nav-group-arrow">›</span>
-      </div>
-      <div class="nav-sub">
-        <div class="nav-sub-label">Number &amp; Ops</div>
-        <a href="fraction_concepts.html"   class="nav-item">Fraction Concepts</a>
-        <a href="fraction_operations.html" class="nav-item">Fraction Operations</a>
-        <a href="frac_dec_percent.html"    class="nav-item">Frac · Dec · Percent</a>
-        <a href="#" class="nav-item soon">Integer Operations</a>
-        <a href="#" class="nav-item soon">Ratios &amp; Proportions</a>
-        <a href="#" class="nav-item soon">Percent Problems</a>
-        <div class="nav-sub-label">Algebra</div>
-        <a href="#" class="nav-item soon">Order of Operations</a>
-        <a href="#" class="nav-item soon">Solving Equations</a>
-        <a href="#" class="nav-item soon">Inequalities</a>
-        <a href="#" class="nav-item soon">Coordinate Plane</a>
-        <div class="nav-sub-label">Geometry</div>
-        <a href="#" class="nav-item soon">Pythagorean Theorem</a>
-        <a href="#" class="nav-item soon">Area &amp; Perimeter</a>
-        <a href="#" class="nav-item soon">Volume &amp; Surface Area</a>
-        <a href="#" class="nav-item soon">Angle Relationships</a>
-        <div class="nav-sub-label">Stats &amp; Data</div>
-        <a href="#" class="nav-item soon">Probability Concepts</a>
-        <a href="#" class="nav-item soon">Tree Diagrams</a>
-        <a href="#" class="nav-item soon">Mean · Median · Mode</a>
-        <a href="#" class="nav-item soon">Data Displays</a>
-      </div>
-    </div>
-
-    <div class="nav-group">
-      <div class="nav-group-header">
-        <span class="nav-group-label">High School</span>
-        <span class="nav-group-pill pill-hs">9–12</span>
-        <span class="nav-group-arrow">›</span>
-      </div>
-      <div class="nav-sub">
-        <div class="nav-sub-label">Functions</div>
-        <a href="linear_explorer.html"      class="nav-item">Linear</a>
-        <a href="quadratic_explorer.html"   class="nav-item">Quadratic</a>
-        <a href="sqrt_explorer.html"        class="nav-item">Square Root</a>
-        <a href="rational_explorer.html"    class="nav-item">Rational / Reciprocal</a>
-        <a href="exponential_explorer.html" class="nav-item">Exponential</a>
-        <a href="log_explorer.html"         class="nav-item">Logarithmic</a>
-        <div class="nav-sub-label">Trigonometry</div>
-        <a href="trig_explorer.html"        class="nav-item">Trig Ratios</a>
-        <div class="nav-sub-label">Financial Literacy</div>
-        <a href="interest_explorer.html"      class="nav-item">Simple · Compound · Continuous</a>
-        <a href="present_value_explorer.html" class="nav-item">Present &amp; Future Value</a>
-        <a href="annuity_explorer.html"       class="nav-item">Annuity &amp; Growing Annuity</a>
+    <div class="nav-section" data-section="math">
+      <a href="index.html#math" class="nav-section-header"><span class="nav-section-label">Math</span><span class="nav-section-arrow">›</span></a>
+      <div class="nav-section-body">
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-label">Middle School</span><span class="nav-group-pill pill-ms">6–8</span><span class="nav-group-arrow">›</span></div>
+          <div class="nav-sub">
+            <div class="nav-sub-label">Number &amp; Ops</div>
+            <a href="fraction_concepts.html" class="nav-item">Fraction Concepts</a>
+            <a href="fraction_operations.html" class="nav-item">Fraction Operations</a>
+            <a href="frac_dec_percent.html" class="nav-item">Frac · Dec · Percent</a>
+            <a href="#" class="nav-item soon">Integer Operations</a>
+            <a href="#" class="nav-item soon">Ratios &amp; Proportions</a>
+            <a href="#" class="nav-item soon">Percent Problems</a>
+            <div class="nav-sub-label">Algebra</div>
+            <a href="#" class="nav-item soon">Order of Operations</a>
+            <a href="#" class="nav-item soon">Solving Equations</a>
+            <a href="#" class="nav-item soon">Inequalities</a>
+            <a href="#" class="nav-item soon">Coordinate Plane</a>
+            <div class="nav-sub-label">Geometry</div>
+            <a href="#" class="nav-item soon">Pythagorean Theorem</a>
+            <a href="#" class="nav-item soon">Area &amp; Perimeter</a>
+            <a href="#" class="nav-item soon">Volume &amp; Surface Area</a>
+            <a href="#" class="nav-item soon">Angle Relationships</a>
+            <div class="nav-sub-label">Stats &amp; Data</div>
+            <a href="#" class="nav-item soon">Probability Concepts</a>
+            <a href="#" class="nav-item soon">Tree Diagrams</a>
+            <a href="#" class="nav-item soon">Mean · Median · Mode</a>
+            <a href="#" class="nav-item soon">Data Displays</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-label">High School</span><span class="nav-group-pill pill-hs">9–12</span><span class="nav-group-arrow">›</span></div>
+          <div class="nav-sub">
+            <div class="nav-sub-label">Functions</div>
+            <a href="linear_explorer.html" class="nav-item">Linear</a>
+            <a href="quadratic_explorer.html" class="nav-item">Quadratic</a>
+            <a href="sqrt_explorer.html" class="nav-item">Square Root</a>
+            <a href="rational_explorer.html" class="nav-item">Rational / Reciprocal</a>
+            <a href="exponential_explorer.html" class="nav-item">Exponential</a>
+            <a href="log_explorer.html" class="nav-item">Logarithmic</a>
+            <div class="nav-sub-label">Trigonometry</div>
+            <a href="trig_explorer.html" class="nav-item">Trig Ratios</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-label">University</span><span class="nav-group-pill pill-uni">Uni</span><span class="nav-group-arrow">›</span></div>
+          <div class="nav-sub">
+            <a href="#" class="nav-item soon">Coming soon</a>
+          </div>
+        </div>
       </div>
     </div>
-
-    <div class="nav-group">
-      <div class="nav-group-header">
-        <span class="nav-group-label">University</span>
-        <span class="nav-group-pill pill-uni">Uni</span>
-        <span class="nav-group-arrow">›</span>
-      </div>
-      <div class="nav-sub">
-        <a href="#" class="nav-item soon">Coming soon</a>
-      </div>
-    </div>
-
-    <div class="nav-group">
-      <div class="nav-group-header">
-        <span class="nav-group-label">Economic &amp; Financial</span>
-        <span class="nav-group-pill pill-eco">Eco</span>
-        <span class="nav-group-arrow">›</span>
-      </div>
-      <div class="nav-sub">
-        <a href="#" class="nav-item soon">Cobb-Douglas Utility</a>
-        <a href="#" class="nav-item soon">Supply &amp; Demand</a>
-        <a href="#" class="nav-item soon">Cost / Revenue / Profit</a>
-        <a href="#" class="nav-item soon">Logistic Growth</a>
-        <a href="#" class="nav-item soon">Average Cost</a>
-      </div>
-    </div>
-
-    <div class="nav-group">
-      <div class="nav-group-header">
-        <span class="nav-group-label">Grade 11 Python</span>
-        <span class="nav-group-pill pill-cs11">ICS3U</span>
-        <span class="nav-group-arrow">›</span>
-      </div>
-      <div class="nav-sub">
-        <div class="nav-sub-label">Units</div>
-        <a href="#" class="nav-item soon">Unit 1: Getting Started: Output &amp; Comments</a>
-        <a href="#" class="nav-item soon">Unit 2: Variables &amp; Data Types</a>
-        <a href="#" class="nav-item soon">Unit 3: Input &amp; Operators</a>
-        <a href="#" class="nav-item soon">Unit 4: Strings</a>
-        <a href="#" class="nav-item soon">Unit 5: Decisions: if / elif / else</a>
-        <a href="#" class="nav-item soon">Unit 6: Loops: while &amp; for</a>
-        <a href="#" class="nav-item soon">Unit 7: Lists</a>
-        <a href="#" class="nav-item soon">Unit 8: Functions</a>
-        <a href="#" class="nav-item soon">Unit 9: Culminating Project</a>
-        <div class="nav-sub-label">Practice Sites</div>
-        <a href="https://www.w3schools.com/python/" class="nav-item" target="_blank" rel="noopener">W3Schools Python ↗</a>
-        <a href="https://cscircles.cemc.uwaterloo.ca/" class="nav-item" target="_blank" rel="noopener">CS Circles ↗</a>
-        <a href="https://courseware.cemc.uwaterloo.ca/" class="nav-item" target="_blank" rel="noopener">CEMC Courseware ↗</a>
+    <div class="nav-section" data-section="cs">
+      <a href="index.html#cs" class="nav-section-header"><span class="nav-section-label">Computer Science</span><span class="nav-section-arrow">›</span></a>
+      <div class="nav-section-body">
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-label">Grade 11 Python</span><span class="nav-group-pill pill-cs11">ICS3U</span><span class="nav-group-arrow">›</span></div>
+          <div class="nav-sub">
+            <div class="nav-sub-label">Unit 1: Python Basics</div>
+            <a href="cs11_u1_l1.html" class="nav-item">1.1 Hello, Python!</a>
+            <a href="cs11_u1_l2.html" class="nav-item">1.2 Variables &amp; Data Types</a>
+            <a href="cs11_u1_l3.html" class="nav-item">1.3 Input &amp; Type Conversion</a>
+            <a href="cs11_u1_l4.html" class="nav-item">1.4 Math Operators</a>
+            <div class="nav-sub-label">Coming Units</div>
+            <a href="#" class="nav-item soon">Unit 2: Decisions &amp; Loops</a>
+            <a href="#" class="nav-item soon">Unit 3: Lists &amp; Functions</a>
+            <a href="#" class="nav-item soon">Unit 4: Software Development</a>
+            <a href="#" class="nav-item soon">Unit 5: Computer Environments &amp; Systems</a>
+            <a href="#" class="nav-item soon">Unit 6: Topics in Computer Science</a>
+            <a href="#" class="nav-item soon">Culminating Project</a>
+            <div class="nav-sub-label">Practice Sites</div>
+            <a href="https://www.w3schools.com/python/" class="nav-item" target="_blank" rel="noopener">W3Schools Python ↗</a>
+            <a href="https://cscircles.cemc.uwaterloo.ca/" class="nav-item" target="_blank" rel="noopener">CS Circles ↗</a>
+            <a href="https://courseware.cemc.uwaterloo.ca/" class="nav-item" target="_blank" rel="noopener">CEMC Courseware ↗</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-label">Grade 12 Python</span><span class="nav-group-pill pill-cs12">ICS4U</span><span class="nav-group-arrow">›</span></div>
+          <div class="nav-sub">
+            <div class="nav-sub-label">Units (after Grade 11)</div>
+            <a href="#" class="nav-item soon">Unit 1: Review of Grade 11</a>
+            <a href="#" class="nav-item soon">Unit 2: 2D Lists</a>
+            <a href="#" class="nav-item soon">Unit 3: Dictionaries</a>
+            <a href="#" class="nav-item soon">Unit 4: File Input &amp; Output</a>
+            <a href="#" class="nav-item soon">Unit 5: Recursion</a>
+            <a href="#" class="nav-item soon">Unit 6: Searching &amp; Sorting</a>
+            <a href="#" class="nav-item soon">Unit 7: Classes &amp; Objects</a>
+            <a href="#" class="nav-item soon">Unit 8: Algorithm Efficiency</a>
+            <a href="#" class="nav-item soon">Unit 9: Culminating Project</a>
+            <div class="nav-sub-label">Practice Sites</div>
+            <a href="https://www.w3schools.com/python/" class="nav-item" target="_blank" rel="noopener">W3Schools Python ↗</a>
+            <a href="https://cscircles.cemc.uwaterloo.ca/" class="nav-item" target="_blank" rel="noopener">CS Circles ↗</a>
+            <a href="https://courseware.cemc.uwaterloo.ca/" class="nav-item" target="_blank" rel="noopener">CEMC Courseware ↗</a>
+            <a href="https://cs50.harvard.edu/python/" class="nav-item" target="_blank" rel="noopener">CS50's Intro to Python ↗</a>
+            <a href="https://cemc.uwaterloo.ca/resources/past-contests" class="nav-item" target="_blank" rel="noopener">CEMC Past Contests ↗</a>
+          </div>
+        </div>
       </div>
     </div>
-
-    <div class="nav-group">
-      <div class="nav-group-header">
-        <span class="nav-group-label">Grade 12 Python</span>
-        <span class="nav-group-pill pill-cs12">ICS4U</span>
-        <span class="nav-group-arrow">›</span>
-      </div>
-      <div class="nav-sub">
-        <div class="nav-sub-label">Units</div>
-        <a href="#" class="nav-item soon">Unit 1: Review of Grade 11</a>
-        <a href="#" class="nav-item soon">Unit 2: 2D Lists</a>
-        <a href="#" class="nav-item soon">Unit 3: Dictionaries</a>
-        <a href="#" class="nav-item soon">Unit 4: File Input &amp; Output</a>
-        <a href="#" class="nav-item soon">Unit 5: Recursion</a>
-        <a href="#" class="nav-item soon">Unit 6: Searching &amp; Sorting</a>
-        <a href="#" class="nav-item soon">Unit 7: Classes &amp; Objects</a>
-        <a href="#" class="nav-item soon">Unit 8: Algorithm Efficiency</a>
-        <a href="#" class="nav-item soon">Unit 9: Culminating Project</a>
-        <div class="nav-sub-label">Practice Sites</div>
-        <a href="https://www.w3schools.com/python/" class="nav-item" target="_blank" rel="noopener">W3Schools Python ↗</a>
-        <a href="https://cscircles.cemc.uwaterloo.ca/" class="nav-item" target="_blank" rel="noopener">CS Circles ↗</a>
-        <a href="https://courseware.cemc.uwaterloo.ca/" class="nav-item" target="_blank" rel="noopener">CEMC Courseware ↗</a>
-        <a href="https://cs50.harvard.edu/python/" class="nav-item" target="_blank" rel="noopener">CS50's Intro to Python ↗</a>
-        <a href="https://cemc.uwaterloo.ca/resources/past-contests" class="nav-item" target="_blank" rel="noopener">CEMC Past Contests ↗</a>
+    <div class="nav-section" data-section="finance">
+      <a href="index.html#finance" class="nav-section-header"><span class="nav-section-label">Finance</span><span class="nav-section-arrow">›</span></a>
+      <div class="nav-section-body">
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-label">Financial Literacy</span><span class="nav-group-pill pill-fin">9–12</span><span class="nav-group-arrow">›</span></div>
+          <div class="nav-sub">
+            <a href="interest_explorer.html" class="nav-item">Simple · Compound · Continuous</a>
+            <a href="present_value_explorer.html" class="nav-item">Present &amp; Future Value</a>
+            <a href="annuity_explorer.html" class="nav-item">Annuity &amp; Growing Annuity</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-label">Economics</span><span class="nav-group-pill pill-eco">Eco</span><span class="nav-group-arrow">›</span></div>
+          <div class="nav-sub">
+            <a href="#" class="nav-item soon">Cobb-Douglas Utility</a>
+            <a href="#" class="nav-item soon">Supply &amp; Demand</a>
+            <a href="#" class="nav-item soon">Cost / Revenue / Profit</a>
+            <a href="#" class="nav-item soon">Logistic Growth</a>
+            <a href="#" class="nav-item soon">Average Cost</a>
+          </div>
+        </div>
       </div>
     </div>
-
   </nav>
 </div>
 
-<!-- ═══════════════════════════════════════════
-     MOBILE BOTTOM SHEET
-     nav.js injects this into #sheet-mount
-     ═══════════════════════════════════════════ -->
 <div id="nav-sheet-template" style="display:none;">
   <div class="sheet-handle"></div>
   <div class="sheet-title">Navigation</div>
   <div class="sheet-nav">
-
-    <div class="sheet-group">
-      <button class="sheet-group-btn">
-        <span class="sheet-group-name">Middle School</span>
-        <span class="nav-group-pill pill-ms">6–8</span>
-        <span class="sheet-group-arrow">›</span>
-      </button>
-      <div class="sheet-sub">
-        <div class="sheet-sub-label">Number &amp; Operations</div>
-        <a href="fraction_concepts.html"   class="sheet-item">Fraction Concepts</a>
-        <a href="fraction_operations.html" class="sheet-item">Fraction Operations</a>
-        <a href="frac_dec_percent.html"    class="sheet-item">Frac · Dec · Percent</a>
-        <a href="#" class="sheet-item soon">Integer Operations</a>
-        <a href="#" class="sheet-item soon">Ratios &amp; Proportions</a>
-        <a href="#" class="sheet-item soon">Percent Problems</a>
-        <div class="sheet-sub-label">Algebra</div>
-        <a href="#" class="sheet-item soon">Order of Operations</a>
-        <a href="#" class="sheet-item soon">Solving Equations</a>
-        <a href="#" class="sheet-item soon">Inequalities</a>
-        <a href="#" class="sheet-item soon">Coordinate Plane</a>
-        <div class="sheet-sub-label">Geometry</div>
-        <a href="#" class="sheet-item soon">Pythagorean Theorem</a>
-        <a href="#" class="sheet-item soon">Area &amp; Perimeter</a>
-        <a href="#" class="sheet-item soon">Volume &amp; Surface Area</a>
-        <a href="#" class="sheet-item soon">Angle Relationships</a>
-        <div class="sheet-sub-label">Stats &amp; Data</div>
-        <a href="#" class="sheet-item soon">Probability Concepts</a>
-        <a href="#" class="sheet-item soon">Tree Diagrams</a>
-        <a href="#" class="sheet-item soon">Mean · Median · Mode</a>
-        <a href="#" class="sheet-item soon">Data Displays</a>
+    <div class="sheet-section" data-section="math">
+      <button class="sheet-section-btn"><span class="sheet-section-name">Math</span><span class="sheet-section-arrow">›</span></button>
+      <div class="sheet-section-body">
+        <div class="sheet-group">
+          <button class="sheet-group-btn"><span class="sheet-group-name">Middle School</span><span class="nav-group-pill pill-ms">6–8</span><span class="sheet-group-arrow">›</span></button>
+          <div class="sheet-sub">
+            <div class="sheet-sub-label">Number &amp; Ops</div>
+            <a href="fraction_concepts.html" class="sheet-item">Fraction Concepts</a>
+            <a href="fraction_operations.html" class="sheet-item">Fraction Operations</a>
+            <a href="frac_dec_percent.html" class="sheet-item">Frac · Dec · Percent</a>
+            <a href="#" class="sheet-item soon">Integer Operations</a>
+            <a href="#" class="sheet-item soon">Ratios &amp; Proportions</a>
+            <a href="#" class="sheet-item soon">Percent Problems</a>
+            <div class="sheet-sub-label">Algebra</div>
+            <a href="#" class="sheet-item soon">Order of Operations</a>
+            <a href="#" class="sheet-item soon">Solving Equations</a>
+            <a href="#" class="sheet-item soon">Inequalities</a>
+            <a href="#" class="sheet-item soon">Coordinate Plane</a>
+            <div class="sheet-sub-label">Geometry</div>
+            <a href="#" class="sheet-item soon">Pythagorean Theorem</a>
+            <a href="#" class="sheet-item soon">Area &amp; Perimeter</a>
+            <a href="#" class="sheet-item soon">Volume &amp; Surface Area</a>
+            <a href="#" class="sheet-item soon">Angle Relationships</a>
+            <div class="sheet-sub-label">Stats &amp; Data</div>
+            <a href="#" class="sheet-item soon">Probability Concepts</a>
+            <a href="#" class="sheet-item soon">Tree Diagrams</a>
+            <a href="#" class="sheet-item soon">Mean · Median · Mode</a>
+            <a href="#" class="sheet-item soon">Data Displays</a>
+          </div>
+        </div>
+        <div class="sheet-group">
+          <button class="sheet-group-btn"><span class="sheet-group-name">High School</span><span class="nav-group-pill pill-hs">9–12</span><span class="sheet-group-arrow">›</span></button>
+          <div class="sheet-sub">
+            <div class="sheet-sub-label">Functions</div>
+            <a href="linear_explorer.html" class="sheet-item">Linear</a>
+            <a href="quadratic_explorer.html" class="sheet-item">Quadratic</a>
+            <a href="sqrt_explorer.html" class="sheet-item">Square Root</a>
+            <a href="rational_explorer.html" class="sheet-item">Rational / Reciprocal</a>
+            <a href="exponential_explorer.html" class="sheet-item">Exponential</a>
+            <a href="log_explorer.html" class="sheet-item">Logarithmic</a>
+            <div class="sheet-sub-label">Trigonometry</div>
+            <a href="trig_explorer.html" class="sheet-item">Trig Ratios</a>
+          </div>
+        </div>
+        <div class="sheet-group">
+          <button class="sheet-group-btn"><span class="sheet-group-name">University</span><span class="nav-group-pill pill-uni">Uni</span><span class="sheet-group-arrow">›</span></button>
+          <div class="sheet-sub">
+            <a href="#" class="sheet-item soon">Coming soon</a>
+          </div>
+        </div>
       </div>
     </div>
-
-    <div class="sheet-group">
-      <button class="sheet-group-btn">
-        <span class="sheet-group-name">High School</span>
-        <span class="nav-group-pill pill-hs">9–12</span>
-        <span class="sheet-group-arrow">›</span>
-      </button>
-      <div class="sheet-sub">
-        <div class="sheet-sub-label">Functions</div>
-        <a href="linear_explorer.html"      class="sheet-item">Linear</a>
-        <a href="quadratic_explorer.html"   class="sheet-item">Quadratic</a>
-        <a href="sqrt_explorer.html"        class="sheet-item">Square Root</a>
-        <a href="rational_explorer.html"    class="sheet-item">Rational / Reciprocal</a>
-        <a href="exponential_explorer.html" class="sheet-item">Exponential</a>
-        <a href="log_explorer.html"         class="sheet-item">Logarithmic</a>
-        <div class="sheet-sub-label">Trigonometry</div>
-        <a href="trig_explorer.html"        class="sheet-item">Trig Ratios</a>
-        <div class="sheet-sub-label">Financial Literacy</div>
-        <a href="interest_explorer.html"      class="sheet-item">Simple · Compound · Continuous</a>
-        <a href="present_value_explorer.html" class="sheet-item">Present &amp; Future Value</a>
-        <a href="annuity_explorer.html"       class="sheet-item">Annuity &amp; Growing Annuity</a>
+    <div class="sheet-section" data-section="cs">
+      <button class="sheet-section-btn"><span class="sheet-section-name">Computer Science</span><span class="sheet-section-arrow">›</span></button>
+      <div class="sheet-section-body">
+        <div class="sheet-group">
+          <button class="sheet-group-btn"><span class="sheet-group-name">Grade 11 Python</span><span class="nav-group-pill pill-cs11">ICS3U</span><span class="sheet-group-arrow">›</span></button>
+          <div class="sheet-sub">
+            <div class="sheet-sub-label">Unit 1: Python Basics</div>
+            <a href="cs11_u1_l1.html" class="sheet-item">1.1 Hello, Python!</a>
+            <a href="cs11_u1_l2.html" class="sheet-item">1.2 Variables &amp; Data Types</a>
+            <a href="cs11_u1_l3.html" class="sheet-item">1.3 Input &amp; Type Conversion</a>
+            <a href="cs11_u1_l4.html" class="sheet-item">1.4 Math Operators</a>
+            <div class="sheet-sub-label">Coming Units</div>
+            <a href="#" class="sheet-item soon">Unit 2: Decisions &amp; Loops</a>
+            <a href="#" class="sheet-item soon">Unit 3: Lists &amp; Functions</a>
+            <a href="#" class="sheet-item soon">Unit 4: Software Development</a>
+            <a href="#" class="sheet-item soon">Unit 5: Computer Environments &amp; Systems</a>
+            <a href="#" class="sheet-item soon">Unit 6: Topics in Computer Science</a>
+            <a href="#" class="sheet-item soon">Culminating Project</a>
+            <div class="sheet-sub-label">Practice Sites</div>
+            <a href="https://www.w3schools.com/python/" class="sheet-item" target="_blank" rel="noopener">W3Schools Python ↗</a>
+            <a href="https://cscircles.cemc.uwaterloo.ca/" class="sheet-item" target="_blank" rel="noopener">CS Circles ↗</a>
+            <a href="https://courseware.cemc.uwaterloo.ca/" class="sheet-item" target="_blank" rel="noopener">CEMC Courseware ↗</a>
+          </div>
+        </div>
+        <div class="sheet-group">
+          <button class="sheet-group-btn"><span class="sheet-group-name">Grade 12 Python</span><span class="nav-group-pill pill-cs12">ICS4U</span><span class="sheet-group-arrow">›</span></button>
+          <div class="sheet-sub">
+            <div class="sheet-sub-label">Units (after Grade 11)</div>
+            <a href="#" class="sheet-item soon">Unit 1: Review of Grade 11</a>
+            <a href="#" class="sheet-item soon">Unit 2: 2D Lists</a>
+            <a href="#" class="sheet-item soon">Unit 3: Dictionaries</a>
+            <a href="#" class="sheet-item soon">Unit 4: File Input &amp; Output</a>
+            <a href="#" class="sheet-item soon">Unit 5: Recursion</a>
+            <a href="#" class="sheet-item soon">Unit 6: Searching &amp; Sorting</a>
+            <a href="#" class="sheet-item soon">Unit 7: Classes &amp; Objects</a>
+            <a href="#" class="sheet-item soon">Unit 8: Algorithm Efficiency</a>
+            <a href="#" class="sheet-item soon">Unit 9: Culminating Project</a>
+            <div class="sheet-sub-label">Practice Sites</div>
+            <a href="https://www.w3schools.com/python/" class="sheet-item" target="_blank" rel="noopener">W3Schools Python ↗</a>
+            <a href="https://cscircles.cemc.uwaterloo.ca/" class="sheet-item" target="_blank" rel="noopener">CS Circles ↗</a>
+            <a href="https://courseware.cemc.uwaterloo.ca/" class="sheet-item" target="_blank" rel="noopener">CEMC Courseware ↗</a>
+            <a href="https://cs50.harvard.edu/python/" class="sheet-item" target="_blank" rel="noopener">CS50's Intro to Python ↗</a>
+            <a href="https://cemc.uwaterloo.ca/resources/past-contests" class="sheet-item" target="_blank" rel="noopener">CEMC Past Contests ↗</a>
+          </div>
+        </div>
       </div>
     </div>
-
-    <div class="sheet-group">
-      <button class="sheet-group-btn">
-        <span class="sheet-group-name">University Math</span>
-        <span class="nav-group-pill pill-uni">Uni</span>
-        <span class="sheet-group-arrow">›</span>
-      </button>
-      <div class="sheet-sub">
-        <a href="#" class="sheet-item soon">Coming soon</a>
+    <div class="sheet-section" data-section="finance">
+      <button class="sheet-section-btn"><span class="sheet-section-name">Finance</span><span class="sheet-section-arrow">›</span></button>
+      <div class="sheet-section-body">
+        <div class="sheet-group">
+          <button class="sheet-group-btn"><span class="sheet-group-name">Financial Literacy</span><span class="nav-group-pill pill-fin">9–12</span><span class="sheet-group-arrow">›</span></button>
+          <div class="sheet-sub">
+            <a href="interest_explorer.html" class="sheet-item">Simple · Compound · Continuous</a>
+            <a href="present_value_explorer.html" class="sheet-item">Present &amp; Future Value</a>
+            <a href="annuity_explorer.html" class="sheet-item">Annuity &amp; Growing Annuity</a>
+          </div>
+        </div>
+        <div class="sheet-group">
+          <button class="sheet-group-btn"><span class="sheet-group-name">Economics</span><span class="nav-group-pill pill-eco">Eco</span><span class="sheet-group-arrow">›</span></button>
+          <div class="sheet-sub">
+            <a href="#" class="sheet-item soon">Cobb-Douglas Utility</a>
+            <a href="#" class="sheet-item soon">Supply &amp; Demand</a>
+            <a href="#" class="sheet-item soon">Cost / Revenue / Profit</a>
+            <a href="#" class="sheet-item soon">Logistic Growth</a>
+            <a href="#" class="sheet-item soon">Average Cost</a>
+          </div>
+        </div>
       </div>
     </div>
-
-    <div class="sheet-group">
-      <button class="sheet-group-btn">
-        <span class="sheet-group-name">Economic &amp; Financial</span>
-        <span class="nav-group-pill pill-eco">Eco</span>
-        <span class="sheet-group-arrow">›</span>
-      </button>
-      <div class="sheet-sub">
-        <a href="#" class="sheet-item soon">Cobb-Douglas Utility</a>
-        <a href="#" class="sheet-item soon">Supply &amp; Demand</a>
-        <a href="#" class="sheet-item soon">Cost / Revenue / Profit</a>
-        <a href="#" class="sheet-item soon">Logistic Growth</a>
-        <a href="#" class="sheet-item soon">Average Cost</a>
-      </div>
-    </div>
-
-    <div class="sheet-group">
-      <button class="sheet-group-btn">
-        <span class="sheet-group-name">Grade 11 Python</span>
-        <span class="nav-group-pill pill-cs11">ICS3U</span>
-        <span class="sheet-group-arrow">›</span>
-      </button>
-      <div class="sheet-sub">
-        <div class="sheet-sub-label">Units</div>
-        <a href="#" class="sheet-item soon">Unit 1: Getting Started: Output &amp; Comments</a>
-        <a href="#" class="sheet-item soon">Unit 2: Variables &amp; Data Types</a>
-        <a href="#" class="sheet-item soon">Unit 3: Input &amp; Operators</a>
-        <a href="#" class="sheet-item soon">Unit 4: Strings</a>
-        <a href="#" class="sheet-item soon">Unit 5: Decisions: if / elif / else</a>
-        <a href="#" class="sheet-item soon">Unit 6: Loops: while &amp; for</a>
-        <a href="#" class="sheet-item soon">Unit 7: Lists</a>
-        <a href="#" class="sheet-item soon">Unit 8: Functions</a>
-        <a href="#" class="sheet-item soon">Unit 9: Culminating Project</a>
-        <div class="sheet-sub-label">Practice Sites</div>
-        <a href="https://www.w3schools.com/python/" class="sheet-item" target="_blank" rel="noopener">W3Schools Python ↗</a>
-        <a href="https://cscircles.cemc.uwaterloo.ca/" class="sheet-item" target="_blank" rel="noopener">CS Circles ↗</a>
-        <a href="https://courseware.cemc.uwaterloo.ca/" class="sheet-item" target="_blank" rel="noopener">CEMC Courseware ↗</a>
-      </div>
-    </div>
-
-    <div class="sheet-group">
-      <button class="sheet-group-btn">
-        <span class="sheet-group-name">Grade 12 Python</span>
-        <span class="nav-group-pill pill-cs12">ICS4U</span>
-        <span class="sheet-group-arrow">›</span>
-      </button>
-      <div class="sheet-sub">
-        <div class="sheet-sub-label">Units</div>
-        <a href="#" class="sheet-item soon">Unit 1: Review of Grade 11</a>
-        <a href="#" class="sheet-item soon">Unit 2: 2D Lists</a>
-        <a href="#" class="sheet-item soon">Unit 3: Dictionaries</a>
-        <a href="#" class="sheet-item soon">Unit 4: File Input &amp; Output</a>
-        <a href="#" class="sheet-item soon">Unit 5: Recursion</a>
-        <a href="#" class="sheet-item soon">Unit 6: Searching &amp; Sorting</a>
-        <a href="#" class="sheet-item soon">Unit 7: Classes &amp; Objects</a>
-        <a href="#" class="sheet-item soon">Unit 8: Algorithm Efficiency</a>
-        <a href="#" class="sheet-item soon">Unit 9: Culminating Project</a>
-        <div class="sheet-sub-label">Practice Sites</div>
-        <a href="https://www.w3schools.com/python/" class="sheet-item" target="_blank" rel="noopener">W3Schools Python ↗</a>
-        <a href="https://cscircles.cemc.uwaterloo.ca/" class="sheet-item" target="_blank" rel="noopener">CS Circles ↗</a>
-        <a href="https://courseware.cemc.uwaterloo.ca/" class="sheet-item" target="_blank" rel="noopener">CEMC Courseware ↗</a>
-        <a href="https://cs50.harvard.edu/python/" class="sheet-item" target="_blank" rel="noopener">CS50's Intro to Python ↗</a>
-        <a href="https://cemc.uwaterloo.ca/resources/past-contests" class="sheet-item" target="_blank" rel="noopener">CEMC Past Contests ↗</a>
-      </div>
-    </div>
-
   </div>
 </div>

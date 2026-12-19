@@ -1,4 +1,4 @@
-/* nav.css — shared across all Ms. Liu Math Tools pages */
+/* nav.css — shared across all Ms. Liu Math & Computer Science Tools pages */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -26,6 +26,7 @@
   --pill-eco-bg: #e6f4ed; --pill-eco: #2d7a4f;
   --pill-cs11-bg: #fdf0e6; --pill-cs11: #b5541c;
   --pill-cs12-bg: #e6f3f5; --pill-cs12: #1f6f80;
+  --pill-fin-bg: #fbf3dc; --pill-fin: #8a6a10;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -40,6 +41,7 @@
     --pill-eco-bg: #0d2018; --pill-eco: #4ab87a;
     --pill-cs11-bg: #2a1808; --pill-cs11: #f0955a;
     --pill-cs12-bg: #0a2228; --pill-cs12: #5ec2d4;
+    --pill-fin-bg: #261e06; --pill-fin: #d8b24a;
   }
 }
 
@@ -134,6 +136,24 @@ body {
 .pill-eco { background: var(--pill-eco-bg); color: var(--pill-eco); }
 .pill-cs11 { background: var(--pill-cs11-bg); color: var(--pill-cs11); }
 .pill-cs12 { background: var(--pill-cs12-bg); color: var(--pill-cs12); }
+.pill-fin { background: var(--pill-fin-bg); color: var(--pill-fin); }
+
+/* top level: section (Math / Computer Science / Finance) */
+.nav-section { border-bottom: 1px solid var(--border); padding: 2px 0 4px; }
+.nav-section:last-child { border-bottom: none; }
+.nav-section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px 6px; text-decoration: none; cursor: pointer;
+}
+.nav-section-header:hover { background: var(--tag-bg); }
+.nav-section-label { font-size: 13.5px; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+.nav-section-arrow { font-size: 11px; color: var(--subtle); transition: transform 0.2s; padding: 2px 4px; }
+.nav-section.open .nav-section-arrow { transform: rotate(90deg); }
+.nav-section-body { display: none; padding-bottom: 2px; }
+.nav-section.open .nav-section-body { display: block; }
+.nav-section .nav-group-header { padding-left: 22px; }
+.nav-section .nav-sub-label { padding-left: 30px; }
+.nav-section .nav-item { padding-left: 30px; }
 
 .nav-group-arrow {
   font-size: 9px;
@@ -305,6 +325,20 @@ body {
 .sheet-item:hover { background: var(--tag-bg); color: var(--text); }
 .sheet-item.active { background: var(--blue-bg); color: var(--blue); border-left-color: var(--blue); font-weight: 500; }
 .sheet-item.soon { color: var(--soon-text); pointer-events: none; font-style: italic; }
+
+.sheet-section { border-bottom: 1px solid var(--border); padding: 4px 0; }
+.sheet-section:last-child { border-bottom: none; }
+.sheet-section-btn {
+  width: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 12px; background: none; border: none; cursor: pointer; text-align: left;
+  border-radius: 10px;
+}
+.sheet-section-btn:hover { background: var(--tag-bg); }
+.sheet-section-name { font-size: 16px; font-weight: 600; color: var(--text); flex: 1; }
+.sheet-section-arrow { font-size: 11px; color: var(--subtle); transition: transform 0.2s; }
+.sheet-section.open .sheet-section-arrow { transform: rotate(90deg); }
+.sheet-section-body { display: none; padding-left: 8px; }
+.sheet-section.open .sheet-section-body { display: block; }
 
 /* ── CONTENT AREA ── */
 .content {

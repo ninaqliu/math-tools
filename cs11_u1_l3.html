@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lesson 1.3 · Input & Type Conversion — Ms. Liu</title>
+<link rel="stylesheet" href="nav.css"/>
+<link rel="stylesheet" href="lesson.css"/>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="topbar-brand">Ms. Liu <span>· Math &amp; CS Tools</span></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div>
+<div class="sheet-overlay" id="sheet-overlay" style="display:none;"></div>
+<div class="sheet" id="nav-sheet" style="display:none;">
+  <div id="sheet-mount"></div>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div id="sidebar-mount"></div>
+  </aside>
+
+  <main class="content">
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span class="breadcrumb-sep">·</span>
+        <a href="index.html#cs">Computer Science</a><span class="breadcrumb-sep">·</span>
+        <span>Grade 11 Python</span><span class="breadcrumb-sep">·</span>
+        <span>Unit 1: Python Basics</span>
+      </div>
+      <h1 class="page-title">Lesson 1.3 · Input &amp; Type Conversion</h1>
+      <div class="page-formula">Curriculum: A2.1 user input and screen output · A1.1 type conversion</div>
+    </div>
+
+    <div class="lesson-tabs" role="tablist">
+      <button class="lesson-tab active" data-pane="notes">Lesson Notes</button>
+      <button class="lesson-tab" data-pane="exercises">Exercises</button>
+    </div>
+
+    <section class="lesson-pane active" id="notes">
+<div class="goals"><div class="goals-title">Learning goals · I can…</div><ul><li>ask the user a question with <code>input()</code> and store the answer</li><li>convert text to a number with <code>int()</code> and <code>float()</code></li><li>print text and numbers together neatly</li></ul></div>
+<h2>1. Getting input from the user</h2>
+<p><code>input()</code> shows a question (called a <b>prompt</b>), waits for the user to type something and press Enter, then gives back what they typed. Store the answer in a variable.</p>
+<div class="code-label">Code</div><pre class="code">name = <span class="k">input</span>(<span class="s">&quot;What is your name? &quot;</span>)
+<span class="k">print</span>(<span class="s">&quot;Hello,&quot;</span>, name)</pre><div class="code-label">Sample run (user's typing in bold)</div><pre class="output">What is your name? <b>Priya</b>
+Hello, Priya</pre><div class="callout tip"><div class="callout-title">Tip</div><p>End the prompt with a space so the user's answer doesn't touch the question mark.</p></div>
+
+<h2>2. <code>input()</code> always gives a string</h2>
+<p>Even if the user types a number, <code>input()</code> hands it back as text. So maths doesn't work yet:</p>
+<div class="code-label">Code</div><pre class="code">age = <span class="k">input</span>(<span class="s">&quot;How old are you? &quot;</span>)
+<span class="k">print</span>(age + 1)</pre><div class="code-label">Sample run</div><pre class="output">How old are you? <b>16</b>
+TypeError: can only concatenate str (not &quot;int&quot;) to str</pre>
+<h2>3. Type conversion</h2>
+<p>Wrap the input in a conversion function to change its type:</p>
+<table class="lesson-table">
+<tr><th>Function</th><th>Changes a value into</th><th>Example</th></tr>
+<tr><td><code>int()</code></td><td>a whole number</td><td><code>int("16")</code> → <code>16</code></td></tr>
+<tr><td><code>float()</code></td><td>a decimal number</td><td><code>float("2.5")</code> → <code>2.5</code></td></tr>
+<tr><td><code>str()</code></td><td>a string</td><td><code>str(16)</code> → <code>"16"</code></td></tr>
+</table>
+<div class="code-label">Code</div><pre class="code">age = <span class="k">int</span>(<span class="k">input</span>(<span class="s">&quot;How old are you? &quot;</span>))
+<span class="k">print</span>(<span class="s">&quot;Next year you will be&quot;</span>, age + 1)</pre><div class="code-label">Sample run</div><pre class="output">How old are you? <b>16</b>
+Next year you will be 17</pre>
+<p>Use <code>int()</code> for things you count (age, number of people) and <code>float()</code> for measurements and money (height, price).</p>
+<div class="callout "><div class="callout-title">Watch out</div><p><code>int("hello")</code> and <code>int("3.5")</code> both cause a <b>ValueError</b>, because that text is not a whole number. If the user may type a decimal, use <code>float()</code>.</p></div>
+
+<h2>4. Printing text and numbers together</h2>
+<p>There are three common ways. All three print the same line.</p>
+<div class="code-label">Code</div><pre class="code">price = 4.5
+<span class="k">print</span>(<span class="s">&quot;Total:&quot;</span>, price)              <span class="c"># 1. commas (adds spaces)</span>
+<span class="k">print</span>(<span class="s">&quot;Total: &quot;</span> + <span class="k">str</span>(price))       <span class="c"># 2. + joins strings only, so convert with str()</span>
+<span class="k">print</span>(f<span class="s">&quot;Total: {price}&quot;</span>)            <span class="c"># 3. f-string: put variables inside { }</span></pre><div class="code-label">Output</div><pre class="output">Total: 4.5
+Total: 4.5
+Total: 4.5</pre>
+<p>The <b>f-string</b> (put <code>f</code> before the quote) is the neatest for longer sentences. You can even do maths inside the braces: <code>f"Next year: {age + 1}"</code>.</p>
+<h2>Key terms</h2>
+<dl class="terms"><dt>input</dt><dd>data the user gives the program while it runs</dd><dt>prompt</dt><dd>the message that tells the user what to type</dd><dt>type conversion</dt><dd>changing a value from one type to another, e.g. with <code>int()</code></dd><dt>TypeError</dt><dd>an error from mixing types that don't work together, like str + int</dd><dt>ValueError</dt><dd>an error from converting text that doesn't make sense as a number</dd><dt>f-string</dt><dd>a string starting with <code>f</code> that fills in <code>{variables}</code></dd></dl><h2>Try it yourself</h2><div class="try-box"><a class="try-btn" href="https://www.w3schools.com/python/python_compiler.asp" target="_blank" rel="noopener">Open the online Python editor ↗</a></div>
+      <p style="margin-top:1.5rem;"><button class="try-btn" style="cursor:pointer;font:inherit;font-size:13px;" onclick="showPane('exercises')">Done reading? Go to the exercises →</button></p>
+    </section>
+
+    <section class="lesson-pane" id="exercises">
+
+<h2>Part A · Predict the output</h2>
+<div class="ex"><div class="ex-num">A1<span class="level easy">Warm-up</span></div><p>The user types <b>5</b>.</p><div class="code-label">Code</div><pre class="code">x = <span class="k">input</span>(<span class="s">&quot;Number: &quot;</span>)
+<span class="k">print</span>(x * 3)</pre><details><summary>Show answer</summary><div class="code-label">Sample run</div><pre class="output">Number: <b>5</b>
+555</pre><p><code>x</code> is the string <code>"5"</code>, and a string times 3 repeats it three times.</p></details></div><div class="ex"><div class="ex-num">A2<span class="level easy">Warm-up</span></div><p>The user types <b>5</b>.</p><div class="code-label">Code</div><pre class="code">x = <span class="k">int</span>(<span class="k">input</span>(<span class="s">&quot;Number: &quot;</span>))
+<span class="k">print</span>(x * 3)</pre><details><summary>Show answer</summary><div class="code-label">Sample run</div><pre class="output">Number: <b>5</b>
+15</pre></details></div><div class="ex"><div class="ex-num">A3<span class="level med">Practice</span></div><div class="code-label">Code</div><pre class="code">city = <span class="s">&quot;Toronto&quot;</span>
+temp = -4
+<span class="k">print</span>(f<span class="s">&quot;It is {temp} degrees in {city}.&quot;</span>)</pre><details><summary>Show answer</summary><div class="code-label">Output</div><pre class="output">It is -4 degrees in Toronto.</pre></details></div>
+
+<h2>Part B · Find and fix the bug</h2>
+<div class="ex"><div class="ex-num">B1<span class="level easy">Warm-up</span></div><div class="code-label">Code</div><pre class="code">age = <span class="k">input</span>(<span class="s">&quot;Age: &quot;</span>)
+<span class="k">print</span>(<span class="s">&quot;Next year:&quot;</span>, age + 1)</pre><details><summary>Show answer</summary><p><b>TypeError</b>: <code>age</code> is a string. Convert it.</p><div class="code-label">Fixed</div><pre class="code">age = <span class="k">int</span>(<span class="k">input</span>(<span class="s">&quot;Age: &quot;</span>))
+<span class="k">print</span>(<span class="s">&quot;Next year:&quot;</span>, age + 1)</pre></details></div><div class="ex"><div class="ex-num">B2<span class="level med">Practice</span></div><div class="code-label">Code</div><pre class="code">marks = 87
+<span class="k">print</span>(<span class="s">&quot;Your mark is &quot;</span> + marks)</pre><details><summary>Show answer</summary><p><b>TypeError</b>: <code>+</code> can't join a string and an int.</p><div class="code-label">Fixed (any one)</div><pre class="code"><span class="k">print</span>(<span class="s">&quot;Your mark is &quot;</span> + <span class="k">str</span>(marks))
+<span class="c"># or: print(&quot;Your mark is&quot;, marks)</span>
+<span class="c"># or: print(f&quot;Your mark is {marks}&quot;)</span></pre></details></div>
+
+<h2>Part C · Write a program</h2>
+<div class="ex"><div class="ex-num">C1<span class="level easy">Warm-up</span></div><p><b>Greeter.</b> Ask for the user's name and favourite colour, then print a sentence using both.</p><div class="code-label">Sample run</div><pre class="output">Name? <b>Sam</b>
+Favourite colour? <b>green</b>
+Hi Sam! green is a great colour.</pre><details><summary>Show a sample solution</summary><div class="code-label">Sample solution</div><pre class="code"><span class="c"># Greets the user using their answers</span>
+name = <span class="k">input</span>(<span class="s">&quot;Name? &quot;</span>)
+colour = <span class="k">input</span>(<span class="s">&quot;Favourite colour? &quot;</span>)
+<span class="k">print</span>(f<span class="s">&quot;Hi {name}! {colour} is a great colour.&quot;</span>)</pre></details></div><div class="ex"><div class="ex-num">C2<span class="level med">Practice</span></div><p><b>Rectangle.</b> Ask for the length and width of a rectangle in cm (they may be decimals). Print the area and the perimeter.</p><div class="code-label">Sample run</div><pre class="output">Length (cm): <b>4.5</b>
+Width (cm): <b>2</b>
+Area: 9.0 cm²
+Perimeter: 13.0 cm</pre><details><summary>Show a sample solution</summary><div class="code-label">Sample solution</div><pre class="code"><span class="c"># Area and perimeter of a rectangle</span>
+length = <span class="k">float</span>(<span class="k">input</span>(<span class="s">&quot;Length (cm): &quot;</span>))
+width = <span class="k">float</span>(<span class="k">input</span>(<span class="s">&quot;Width (cm): &quot;</span>))
+area = length * width
+perimeter = 2 * (length + width)
+<span class="k">print</span>(f<span class="s">&quot;Area: {area} cm²&quot;</span>)
+<span class="k">print</span>(f<span class="s">&quot;Perimeter: {perimeter} cm&quot;</span>)</pre></details></div><div class="ex"><div class="ex-num">C3<span class="level hard">Challenge</span></div><p><b>Mad Libs.</b> Ask for a name, an animal, a number and a verb ending in -ing. Print a funny two-sentence story that uses all four, and double the number somewhere in the story.</p><details><summary>Show a sample solution</summary><div class="code-label">Sample solution</div><pre class="code">name = <span class="k">input</span>(<span class="s">&quot;A name: &quot;</span>)
+animal = <span class="k">input</span>(<span class="s">&quot;An animal: &quot;</span>)
+number = <span class="k">int</span>(<span class="k">input</span>(<span class="s">&quot;A number: &quot;</span>))
+verb = <span class="k">input</span>(<span class="s">&quot;A verb ending in -ing: &quot;</span>)
+<span class="k">print</span>(f<span class="s">&quot;{name} saw {number} {animal}s {verb} in the hallway.&quot;</span>)
+<span class="k">print</span>(f<span class="s">&quot;By lunch there were {number * 2} of them!&quot;</span>)</pre></details></div>
+<h2>More practice</h2>
+<div class="try-box"><a class="try-btn" href="https://www.w3schools.com/python/python_compiler.asp" target="_blank" rel="noopener">Online Python editor ↗</a><a class="try-btn" href="https://www.w3schools.com/python/python_user_input.asp" target="_blank" rel="noopener">W3Schools: User Input ↗</a><a class="try-btn" href="https://www.w3schools.com/python/python_casting.asp" target="_blank" rel="noopener">W3Schools: Casting ↗</a><a class="try-btn" href="https://www.w3schools.com/python/python_string_formatting.asp" target="_blank" rel="noopener">W3Schools: String Formatting ↗</a><a class="try-btn" href="https://cscircles.cemc.uwaterloo.ca/5-input/" target="_blank" rel="noopener">CS Circles: Lesson 5 Input ↗</a></div>
+    </section>
+
+    <div class="lesson-nav">
+      <a href="cs11_u1_l2.html">← Lesson 1.2 · Variables &amp; Data Types</a><span class="spacer"></span><a href="cs11_u1_l4.html">Lesson 1.4 · Math Operators →</a>
+    </div>
+  </main>
+</div>
+
+<script src="nav.js"></script>
+<script>
+  function showPane(id) {
+    document.querySelectorAll('.lesson-pane').forEach(function (p) { p.classList.toggle('active', p.id === id); });
+    document.querySelectorAll('.lesson-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.pane === id); });
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.lesson-tab').forEach(function (t) {
+    t.addEventListener('click', function () { showPane(t.dataset.pane); });
+  });
+  if (location.hash === '#exercises') showPane('exercises');
+</script>
+</body>
+</html>

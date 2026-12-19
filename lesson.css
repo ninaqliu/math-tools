@@ -1,0 +1,87 @@
+/* lesson.css — shared look for Python lesson pages (uses colours from nav.css) */
+.lesson-tabs {
+  display: flex; gap: 4px; padding: 0 2.5rem; border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; background: var(--bg); z-index: 50;
+}
+.lesson-tab {
+  font: inherit; font-size: 13.5px; font-weight: 600; color: var(--muted);
+  background: none; border: none; cursor: pointer;
+  padding: 0.8rem 1rem; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.lesson-tab:hover { color: var(--text); }
+.lesson-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.lesson-pane { display: none; padding: 1.75rem 2.5rem 2.5rem; max-width: 820px; }
+.lesson-pane.active { display: block; }
+
+.lesson-pane h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; margin: 2rem 0 0.6rem; }
+.lesson-pane h2:first-child { margin-top: 0; }
+.lesson-pane h3 { font-size: 0.95rem; font-weight: 600; margin: 1.4rem 0 0.5rem; }
+.lesson-pane p, .lesson-pane li { font-size: 14.5px; line-height: 1.65; color: var(--text); }
+.lesson-pane p { margin: 0.5rem 0; }
+.lesson-pane ul, .lesson-pane ol { margin: 0.5rem 0 0.75rem 1.4rem; }
+.lesson-pane li { margin: 0.2rem 0; }
+.lesson-pane code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.9em; background: var(--tag-bg); padding: 1px 5px; border-radius: 4px; }
+
+.goals { background: var(--blue-bg); border: 1px solid var(--blue-mid); border-radius: 10px; padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; }
+.goals-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.3rem; }
+.goals ul { margin-bottom: 0; }
+
+.code-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--subtle); margin: 0.9rem 0 0.25rem; }
+pre.code, pre.output {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-size: 13.5px; line-height: 1.55; padding: 0.8rem 1rem; border-radius: 8px;
+  overflow-x: auto; white-space: pre; margin: 0 0 0.4rem;
+}
+pre.code { background: #1e1e2a; color: #e8e6f0; }
+pre.code .c { color: #8a8fa8; font-style: italic; }
+pre.code .s { color: #a5d88a; }
+pre.code .k { color: #f2a65a; }
+pre.output { background: var(--surface); border: 1px dashed var(--border); color: var(--text); }
+pre.output b { color: var(--blue); }
+
+.callout { border-left: 3px solid #d9822b; background: var(--surface); padding: 0.7rem 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+.callout-title { font-size: 12px; font-weight: 700; color: #d9822b; margin-bottom: 0.2rem; }
+.callout.tip { border-left-color: var(--blue); }
+.callout.tip .callout-title { color: var(--blue); }
+
+table.lesson-table { border-collapse: collapse; margin: 0.6rem 0 1rem; font-size: 14px; width: 100%; max-width: 640px; }
+table.lesson-table th, table.lesson-table td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; vertical-align: top; }
+table.lesson-table th { background: var(--tag-bg); font-size: 12.5px; }
+table.lesson-table td code { white-space: nowrap; }
+
+.terms { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; font-size: 14px; margin: 0.5rem 0; }
+.terms dt { font-weight: 600; }
+.terms dd { color: var(--muted); }
+
+.ex { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; margin: 0.75rem 0; }
+.ex-num { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--subtle); margin-bottom: 0.25rem; }
+.ex p:first-of-type { margin-top: 0; }
+details { margin-top: 0.6rem; }
+details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--blue); user-select: none; }
+details[open] summary { margin-bottom: 0.4rem; }
+.level { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; margin-left: 6px; letter-spacing: 0.04em; vertical-align: 1px; }
+.level.easy { background: #e6f4ed; color: #2d7a4f; }
+.level.med { background: #fdf0e6; color: #b5541c; }
+.level.hard { background: #f0e8fd; color: #6a30b3; }
+
+.try-box { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+.try-btn { font-size: 13px; font-weight: 500; text-decoration: none; color: var(--blue); border: 1px solid var(--blue-mid); background: var(--surface); padding: 0.45rem 0.8rem; border-radius: 8px; }
+.try-btn:hover { background: var(--blue-bg); }
+
+.lesson-nav { display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem 2.5rem 3rem; border-top: 1px solid var(--border); max-width: 820px; }
+.lesson-nav a { font-size: 13.5px; font-weight: 500; color: var(--blue); text-decoration: none; }
+.lesson-nav a:hover { text-decoration: underline; }
+.lesson-nav .spacer { flex: 1; }
+
+@media (prefers-color-scheme: dark) {
+  pre.code { background: #0c0c12; }
+  .level.easy { background: #0d2018; color: #4ab87a; }
+  .level.med { background: #2a1808; color: #f0955a; }
+  .level.hard { background: #220f40; color: #b07aee; }
+}
+@media (max-width: 700px) {
+  .lesson-tabs { top: var(--topbar-h); }
+  .lesson-tabs, .lesson-pane, .lesson-nav { padding-left: 1rem; padding-right: 1rem; }
+  .terms { grid-template-columns: 1fr; }
+  .terms dd { margin-bottom: 0.4rem; }
+}
