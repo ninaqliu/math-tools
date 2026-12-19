@@ -24,6 +24,8 @@
   --pill-hs-bg: #f0ede6; --pill-hs: #6b5230;
   --pill-uni-bg: #f0e8fd; --pill-uni: #6a30b3;
   --pill-eco-bg: #e6f4ed; --pill-eco: #2d7a4f;
+  --pill-cs11-bg: #fdf0e6; --pill-cs11: #b5541c;
+  --pill-cs12-bg: #e6f3f5; --pill-cs12: #1f6f80;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,6 +38,8 @@
     --pill-hs-bg: #2a2010; --pill-hs: #c0904a;
     --pill-uni-bg: #220f40; --pill-uni: #b07aee;
     --pill-eco-bg: #0d2018; --pill-eco: #4ab87a;
+    --pill-cs11-bg: #2a1808; --pill-cs11: #f0955a;
+    --pill-cs12-bg: #0a2228; --pill-cs12: #5ec2d4;
   }
 }
 
@@ -128,6 +132,8 @@ body {
 .pill-hs  { background: var(--pill-hs-bg);  color: var(--pill-hs);  }
 .pill-uni { background: var(--pill-uni-bg); color: var(--pill-uni); }
 .pill-eco { background: var(--pill-eco-bg); color: var(--pill-eco); }
+.pill-cs11 { background: var(--pill-cs11-bg); color: var(--pill-cs11); }
+.pill-cs12 { background: var(--pill-cs12-bg); color: var(--pill-cs12); }
 
 .nav-group-arrow {
   font-size: 9px;
